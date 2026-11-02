@@ -128,6 +128,36 @@
   .monitor .bigplay { width: 56px; height: 56px; font-size: 20px; }
   .hero-stat { margin-top: 26px; font-size: 15px; color: var(--muted); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .hero-stat b { font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--amber); letter-spacing: -.02em; }
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+    background: radial-gradient(closest-side, rgba(255, 181, 71, .16), transparent 70%); pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: -20vw; bottom: -30vw; width: 60vw; height: 60vw;
+    background: radial-gradient(closest-side, rgba(95, 212, 230, .09), transparent 70%); pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .avail {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
+    font-family: var(--mono); font-size: 12px; color: var(--text);
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .03); border-radius: 99px; padding: 6px 12px;
+  }
+  .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 28px; margin-top: 34px; justify-content: start; }
+  .hero-stats div { display: grid; gap: 2px; }
+  .hero-stats b { font-family: var(--display); font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--text); }
+  .hero-stats div:first-child b { color: var(--amber); }
+  .hero-stats span { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+  .trusted { border-block: 1px solid var(--line); padding-block: 18px; overflow: hidden; position: relative; }
+  .trusted .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: block; }
+  .marquee { display: flex; gap: 48px; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--text); opacity: .78; white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+  .marquee span::after { content: "✦"; font-size: 12px; color: var(--amber); opacity: .8; }
+  .trusted-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .navlinks .hire { color: #1a1206; background: var(--amber); border-radius: 99px; padding: 5px 12px; font-weight: 500; }
+  .navlinks .hire:hover { color: #1a1206; background: #ffc46e; }
   .mark .logo {
     width: 28px; height: 28px; border-radius: 7px; background: var(--amber); color: var(--ink);
     display: grid; place-items: center; font-family: "Arial Black", var(--display); font-weight: 900;
@@ -299,6 +329,8 @@
 
   /* motion graphics */
   .mg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 14px; }
+  .jl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; }
+  .pair .reels.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .code-tag { color: var(--cyan); }
 
   /* AI edits & personal */
@@ -506,6 +538,7 @@
     .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ai, .photos { grid-template-columns: 1fr; }
     .mg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .jl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .contact-top { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 28px; }
     section { padding-block: 72px; }
   }
@@ -518,14 +551,18 @@
     .tl-body { --label: 30px; }
     .clip { padding: 0 5px; font-size: 10px; }
     .ruler .lane span:nth-child(even) { visibility: hidden; }
-    .reels, .mg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reels, .mg-grid, .jl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pair .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .pair .reels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-stats { gap: 18px; }
+    .marquee span { font-size: 17px; }
     .pair .reel .cap { font-size: 12px; }
     .contact-top { grid-template-columns: 1fr; }
     .portrait { max-width: 240px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .marquee { animation: none; flex-wrap: wrap; width: auto; padding-inline: 20px; row-gap: 8px; }
     .rec::before { animation: none; }
     a.reel:hover .thumb img, .qcard:hover img, .photo-set:hover .mosaic img { transform: none; }
     .vplayer.loading .bigplay::after { animation-duration: 2s; }
@@ -541,7 +578,7 @@
     <div class="navlinks">
       <a href="#video">Video</a>
       <a href="#code">Code</a>
-      <a href="#contact">Contact</a>
+      <a class="hire" href="#contact">Hire me</a>
     </div>
   </div>
 </nav>
@@ -550,18 +587,23 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">Video editor × Developer · Metro Manila, PH</div>
+        <span class="avail">Taking on new clients · November 2026</span>
+        <div class="eyebrow">Short-form video editor &amp; motion designer · Remote from Manila</div>
         <h1><span>Nehemiah</span><span class="last">Garcia</span></h1>
         <p class="lede">
-          I turn long podcasts, webinars and interviews into <span class="a">short clips people watch to the end</span>,
-          for US-based and Spanish-language brands. I also have a <span class="c">Computer Science degree</span>,
-          so when a project needs a custom animation, layout or tool, I build it myself.
+          I turn long podcasts, interviews and talking-head footage into <span class="a">short clips and ads people watch to the end</span>,
+          for founders, coaches and brands in the US and Spanish-speaking markets. With a <span class="c">Computer Science degree</span>,
+          I build custom motion graphics in code, so nothing looks like a template.
         </p>
         <div class="ctas">
-          <a class="btn amber" href="#video">▶ See the edits</a>
-          <a class="btn cyan" href="#code">&lt;/&gt; See the code</a>
+          <a class="btn amber" href="#video">▶ See the work</a>
+          <a class="btn cyan" href="#contact">Book an edit →</a>
         </div>
-        <p class="hero-stat"><b>7.2M views</b> in the first 60 days of my own TikTok clipping account</p>
+        <div class="hero-stats">
+          <div><b>7.2M</b><span>views in 60 days</span></div>
+          <div><b>4.4M</b><span>on my top 3 clips</span></div>
+          <div><b>EN · ES</b><span>English + Spanish edits</span></div>
+        </div>
       </div>
 
       <figure class="monitor" style="margin:0">
@@ -615,6 +657,17 @@
     </div>
   </div>
 </header>
+
+<div class="trusted" aria-label="Clients and campaigns">
+  <div class="wrap"><span class="label">Edited for</span></div>
+  <div class="trusted-mask">
+    <div class="marquee" aria-hidden="true">
+      <span>Jung Labs</span><span>Success Unlocked</span><span>Trixy Castro</span><span>Homey PH</span><span>La Escuela Nueva</span><span>Del Monte × Vice Ganda</span><span>Sienna Spiro × Stell</span><span>Navotas Film Festival</span>
+      <span>Jung Labs</span><span>Success Unlocked</span><span>Trixy Castro</span><span>Homey PH</span><span>La Escuela Nueva</span><span>Del Monte × Vice Ganda</span><span>Sienna Spiro × Stell</span><span>Navotas Film Festival</span>
+    </div>
+  </div>
+  <p class="wrap" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Edited for Jung Labs, Success Unlocked, Trixy Castro, Homey PH, La Escuela Nueva, Del Monte × Vice Ganda, Sienna Spiro × Stell, and the Navotas Film Festival.</p>
+</div>
 
 <!-- ================= VIDEO ================= -->
 <section id="video">
@@ -675,6 +728,49 @@
           <div class="thumb"><img src="media/tt/7673078462298688775.jpg" alt="" loading="lazy"><span class="views">▶ 22.8K</span></div>
           <div class="cap"><span class="t">Toni on years of rejections</span><small>Featured edit</small></div>
         </a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <div><h3>Jung Labs · Nick Dahlberg</h3><p class="sub-line">Reels and paid ad creatives for an e-commerce mentor with 58K+ followers. Every ad gets its own concept and signature graphic, built to his brand book. The first two are live on his Instagram; the rest play right here.</p></div>
+        <div class="links">
+          <a class="acct-link" href="https://www.instagram.com/jung.labs/" target="_blank" rel="noopener">@jung.labs ↗</a>
+        </div>
+      </div>
+      <div class="jl-grid">
+        <a class="reel" href="https://www.instagram.com/reel/Deogqr6SQng/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="media/ig/Deogqr6SQng.jpg" alt="" loading="lazy"><span class="flag">Live</span></div>
+          <div class="cap"><span class="t">If we haven’t met, I’m Nick</span><small>Instagram Reel · Oct 18, 2026</small></div>
+        </a>
+        <a class="reel" href="https://www.instagram.com/reel/DerVltfS8OR/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="media/ig/DerVltfS8OR.jpg" alt="" loading="lazy"><span class="flag">Live</span></div>
+          <div class="cap"><span class="t">The most common beginner pattern</span><small>Instagram Reel · Oct 19, 2026</small></div>
+        </a>
+        <figure class="reel" style="margin:0">
+          <div class="thumb vplayer"><video data-src="media/junglabs/vox-bad-day.mp4" poster="media/junglabs/vox-bad-day.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play The Daily Ledger ad">▶</button></div>
+          <figcaption class="cap"><span class="t">The Daily Ledger</span><small>Newspaper-collage ad · 1:25</small></figcaption>
+        </figure>
+        <figure class="reel" style="margin:0">
+          <div class="thumb vplayer"><video data-src="media/junglabs/collage.mp4" poster="media/junglabs/collage.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play $1,000 a day ad">▶</button></div>
+          <figcaption class="cap"><span class="t">$1,000 a day</span><small>Paper-cut collage ad · 2:15</small></figcaption>
+        </figure>
+        <figure class="reel" style="margin:0">
+          <div class="thumb vplayer"><video data-src="media/junglabs/research-board.mp4" poster="media/junglabs/research-board.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Research the pain ad">▶</button></div>
+          <figcaption class="cap"><span class="t">Research the pain</span><small>Sticky-note research board · 2:31</small></figcaption>
+        </figure>
+        <figure class="reel" style="margin:0">
+          <div class="thumb vplayer"><video data-src="media/junglabs/dm-thread.mp4" poster="media/junglabs/dm-thread.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Is this legit ad">▶</button></div>
+          <figcaption class="cap"><span class="t">“Is this legit?”</span><small>Student-proof DM thread · 0:52</small></figcaption>
+        </figure>
+        <figure class="reel" style="margin:0">
+          <div class="thumb vplayer"><video data-src="media/junglabs/brand-ad.mp4" poster="media/junglabs/brand-ad.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Free time brand ad">▶</button></div>
+          <figcaption class="cap"><span class="t">More free time than a 9–5</span><small>Brand ad · data graphics · 2:09</small></figcaption>
+        </figure>
+        <figure class="reel" style="margin:0">
+          <div class="thumb vplayer"><video data-src="media/junglabs/vox-ledger.mp4" poster="media/junglabs/vox-ledger.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Understand the pain ad">▶</button></div>
+          <figcaption class="cap"><span class="t">What most beginners miss</span><small>Vox-style explainer ad · 2:34</small></figcaption>
+        </figure>
       </div>
     </div>
 
@@ -744,7 +840,11 @@
             <a class="acct-link" href="https://www.tiktok.com/@trixycastroespanol" target="_blank" rel="noopener">TikTok (Español) ↗</a>
           </div>
         </div>
-        <div class="reels">
+        <div class="reels four">
+        <a class="reel" href="https://www.instagram.com/reel/DekTTvQiAzA/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="media/ig/DekTTvQiAzA.jpg" alt="" loading="lazy"></div>
+          <div class="cap"><span class="t">If your clients don’t make money</span><small>Instagram Reel</small></div>
+        </a>
         <a class="reel" href="https://www.instagram.com/reel/DdZYogzlCLh/" target="_blank" rel="noopener">
           <div class="thumb"><img src="media/ig/DdZYogzlCLh.jpg" alt="" loading="lazy"></div>
           <div class="cap"><span class="t">Dolly Parton didn’t wait on good luck</span><small>Instagram Reel</small></div>
@@ -1009,9 +1109,10 @@ p = (<span class="kw">1</span> - gain) * p + q</div>
     <div class="contact-top">
       <figure class="portrait"><img src="media/nehemiah.jpg" alt="Nehemiah Garcia" loading="lazy"><figcaption>Nehemiah J. Garcia</figcaption></figure>
       <div>
-        <div class="eyebrow">Open to editing, clipping &amp; dev work</div>
-        <h2 style="margin-top:16px">Let's make<br>something.</h2>
-        <p class="lead">Need clips, a long-form edit, motion graphics, or a small web build? Send me a message.</p>
+        <span class="avail">Taking on new clients · November 2026</span>
+        <div class="eyebrow">Short-form · Long-form · Motion graphics · Ads</div>
+        <h2 style="margin-top:16px">Send me one episode.<br>I'll show you the clips.</h2>
+        <p class="lead">Podcasts, interviews, talking-head reels, paid ads or custom motion graphics, in English or Spanish. Tell me what you're posting and I'll send back a sample edit, fast.</p>
       </div>
     </div>
     <div class="contact-grid">
@@ -1023,8 +1124,8 @@ p = (<span class="kw">1</span> - gain) * p + q</div>
       <a class="ctile" href="https://github.com/nehemiahgarcia" target="_blank" rel="noopener">
         <span class="k">GitHub</span><span class="v">nehemiahgarcia ↗</span>
       </a>
-      <a class="ctile" href="https://www.tiktok.com/@thevlogbites" target="_blank" rel="noopener">
-        <span class="k">TikTok</span><span class="v">@thevlogbites ↗</span>
+      <a class="ctile" href="https://www.upwork.com/freelancers/~015ed7709691039124" target="_blank" rel="noopener">
+        <span class="k">Upwork</span><span class="v">Hire me on Upwork ↗</span>
       </a>
     </div>
   </div>
