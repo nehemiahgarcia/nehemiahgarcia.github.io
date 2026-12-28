@@ -1,1358 +1,199 @@
 <!doctype html>
+<!-- Written by tools/build.mjs. Change the text there, then run: node tools/build.mjs -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nehemiah Garcia · Video Editor × Developer</title>
 <meta name="description" content="Nehemiah Garcia: short-form video editor and Computer Science graduate. Clips, long-form edits, motion graphics and web builds.">
 <meta property="og:title" content="Nehemiah Garcia · Video Editor × Developer">
-<meta property="og:description" content="7.2M views in 60 days on my own clipping account. Short-form, long-form, motion graphics and code.">
-<meta property="og:image" content="media/nehemiah.jpg">
-<link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="media/favicon-64.png">
-<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<title>Nehemiah Garcia</title>
+<meta property="og:description" content="Nehemiah Garcia: short-form video editor and Computer Science graduate. Clips, long-form edits, motion graphics and web builds.">
+<meta property="og:image" content="https://nehemiahgarcia.github.io/media/open/share.jpg">
+<meta property="og:url" content="https://nehemiahgarcia.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nehemiahgarcia.github.io/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="media/mark-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="media/mark-64.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="media/mark.svg">
+<link rel="apple-touch-icon" href="media/mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-  :root {
-    color-scheme: dark;
-    --ink: #0D0C11;
-    --panel: #15131B;
-    --panel-2: #1C1924;
-    --line: #2B2735;
-    --text: #EEEAF4;
-    --muted: #9B94AA;
-    --amber: #FFB547;
-    --amber-dim: rgba(255, 181, 71, .13);
-    --cyan: #5FD4E6;
-    --cyan-dim: rgba(95, 212, 230, .12);
-    --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-    --body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--ink);
-    color: var(--text);
-    font-family: var(--body);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
-
-  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
-  .mono { font-family: var(--mono); }
-  .eyebrow {
-    font-family: var(--mono); font-size: 12px; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--muted);
-  }
-  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.05; }
-  h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -.02em; }
-  h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
-  p { margin: 0; }
-
-  /* ---------- nav ---------- */
-  nav {
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-    background: rgba(13, 12, 17, .82);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
-  .mark {
-    font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 10px;
-  }
-  .navlinks { display: flex; gap: 22px; font-family: var(--mono); font-size: 13px; }
-  .navlinks a { text-decoration: none; color: var(--muted); transition: color .15s; }
-  .navlinks a:hover { color: var(--text); }
-  .navlinks a[href="#video"]:hover { color: var(--amber); }
-  .navlinks a[href="#code"]:hover { color: var(--cyan); }
-
-  /* ---------- hero ---------- */
-  .hero { padding-block: 64px 40px; }
-  .hero-grid {
-    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 48px; align-items: center;
-  }
-  .hero h1 {
-    font-size: clamp(52px, 9vw, 112px); font-weight: 800; letter-spacing: -.035em;
-    line-height: .92; margin-block: 18px 24px;
-  }
-  .hero h1 span { display: block; }
-  .hero h1 .last { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
-  .lede { font-size: 19px; color: var(--muted); max-width: 34em; }
-  .lede b { color: var(--text); font-weight: 500; }
-  .lede .a { color: var(--amber); font-weight: 500; }
-  .lede .c { color: var(--cyan); font-weight: 500; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn {
-    font-family: var(--mono); font-size: 14px; text-decoration: none;
-    padding: 12px 18px; border-radius: 8px; border: 1px solid var(--line);
-    display: inline-flex; align-items: center; gap: 10px; transition: background .15s, border-color .15s;
-  }
-  .btn.amber { background: var(--amber); color: #1a1206; border-color: var(--amber); font-weight: 500; }
-  .btn.amber:hover { background: #ffc46e; }
-  .btn.cyan { color: var(--cyan); border-color: rgba(95, 212, 230, .4); }
-  .btn.cyan:hover { background: var(--cyan-dim); }
-
-  /* monitor: hero sample video */
-  .monitor {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px;
-    width: 100%; max-width: 340px; justify-self: end;
-  }
-  .monitor-bar {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 2px 4px 10px;
-  }
-  .rec { color: #ff6b6b; display: inline-flex; align-items: center; gap: 6px; }
-  .rec::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 1.4s steps(2) infinite; }
-  @keyframes blink { 50% { opacity: .2; } }
-  .screen {
-    aspect-ratio: 9 / 16; max-width: 100%; border-radius: 8px; position: relative; overflow: hidden;
-    background: var(--panel-2);
-  }
-  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sound {
-    position: absolute; right: 10px; bottom: 10px; z-index: 1;
-    font-family: var(--mono); font-size: 12px; cursor: pointer;
-    background: rgba(13, 12, 17, .78); color: var(--text); border: 1px solid rgba(255, 255, 255, .18);
-    border-radius: 99px; padding: 7px 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  }
-  .sound:hover { border-color: var(--amber); color: var(--amber); }
-  .monitor-cap { padding: 12px 4px 4px; display: grid; gap: 2px; }
-  .monitor .bigplay { width: 56px; height: 56px; font-size: 20px; }
-  .hero-stat { margin-top: 26px; font-size: 15px; color: var(--muted); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .hero-stat b { font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--amber); letter-spacing: -.02em; }
-  .hero { position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
-    background: radial-gradient(closest-side, rgba(255, 181, 71, .16), transparent 70%); pointer-events: none;
-  }
-  .hero::after {
-    content: ""; position: absolute; left: -20vw; bottom: -30vw; width: 60vw; height: 60vw;
-    background: radial-gradient(closest-side, rgba(95, 212, 230, .09), transparent 70%); pointer-events: none;
-  }
-  .hero .wrap { position: relative; z-index: 1; }
-  .avail {
-    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
-    font-family: var(--mono); font-size: 12px; color: var(--text);
-    border: 1px solid var(--line); background: rgba(255, 255, 255, .03); border-radius: 99px; padding: 6px 12px;
-  }
-  .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
-  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 28px; margin-top: 34px; justify-content: start; }
-  .hero-stats div { display: grid; gap: 2px; }
-  .hero-stats b { font-family: var(--display); font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--text); }
-  .hero-stats div:first-child b { color: var(--amber); }
-  .hero-stats span { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
-  .trusted { border-block: 1px solid var(--line); padding-block: 18px; overflow: hidden; position: relative; }
-  .trusted .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: block; }
-  .marquee { display: flex; gap: 48px; width: max-content; animation: marquee 38s linear infinite; }
-  .marquee span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--text); opacity: .78; white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
-  .marquee span::after { content: "✦"; font-size: 12px; color: var(--amber); opacity: .8; }
-  .trusted-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-  .navlinks .hire { color: #1a1206; background: var(--amber); border-radius: 99px; padding: 5px 12px; font-weight: 500; }
-  .navlinks .hire:hover { color: #1a1206; background: #ffc46e; }
-  .mark .logo {
-    width: 28px; height: 28px; border-radius: 7px; background: var(--amber); color: var(--ink);
-    display: grid; place-items: center; font-family: "Arial Black", var(--display); font-weight: 900;
-    font-size: 11px; letter-spacing: -.02em; line-height: 1;
-  }
-  .monitor-cap b { font-family: var(--display); font-weight: 700; font-size: 16px; }
-  .monitor-cap span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-
-  /* ---------- timeline ---------- */
-  .timeline {
-    margin-top: 56px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    overflow: hidden; font-family: var(--mono); font-size: 11px;
-  }
-  .tl-head {
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted);
-  }
-  .tl-head .tc { color: var(--amber); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .tl-body { --label: 40px; position: relative; padding-block: 6px 10px; }
-  .ruler, .track { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; }
-  .ruler .lane {
-    height: 18px; color: var(--muted); display: flex; justify-content: space-between; padding-right: 4px;
-    background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 10%) bottom / 100% 5px no-repeat;
-  }
-  .track { height: 34px; }
-  .track .tname { color: var(--muted); text-align: center; }
-  .track .lane { position: relative; height: 26px; border-top: 1px solid rgba(255,255,255,.03); }
-  .clip {
-    position: absolute; top: 2px; bottom: 2px; border-radius: 4px; padding: 0 8px;
-    display: flex; align-items: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-    background: var(--amber-dim); border: 1px solid rgba(255, 181, 71, .45); color: #ffd79c;
-  }
-  .clip.solid { background: rgba(255, 181, 71, .28); }
-  .clip.code { background: var(--cyan-dim); border-color: rgba(95, 212, 230, .5); color: #a8ecf6; }
-  .wave { position: absolute; inset: 2px 0; display: flex; align-items: center; gap: 2px; }
-  .wave i { flex: 1; background: rgba(155, 148, 170, .45); border-radius: 1px; min-width: 1px; }
-  .playhead {
-    position: absolute; top: 0; bottom: 0; left: calc(var(--label) + (100% - var(--label)) * var(--p, .38));
-    width: 1px; background: var(--amber); pointer-events: none;
-  }
-  .playhead::before {
-    content: ""; position: absolute; top: 0; left: -5px; width: 11px; height: 10px;
-    background: var(--amber); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
-  }
-
-  /* ---------- section scaffolding ---------- */
-  section { padding-block: 96px; border-top: 1px solid var(--line); }
-  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: end; margin-bottom: 56px; }
-  .tag {
-    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px;
-    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px;
-  }
-  .tag::before { content: ""; width: 22px; height: 10px; border-radius: 2px; background: currentColor; }
-  #video .tag { color: var(--amber); }
-  #code .tag { color: var(--cyan); }
-  .sec-head p { color: var(--muted); font-size: 17px; max-width: 36em; }
-  .sub { margin-block: 72px 24px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .sub:first-of-type { margin-top: 0; }
-  .sub .note { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-  /* ---------- video: featured edits ---------- */
-  .group { margin-top: 72px; }
-  .sec-head + .group { margin-top: 0; }
-  .group-head {
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap;
-    padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line);
-  }
-  .group-head h3 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -.015em; }
-  .group-head .sub-line { font-size: 14px; color: var(--muted); margin-top: 4px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .acct-link { font-family: var(--mono); font-size: 12px; color: var(--amber); text-decoration: none; white-space: nowrap; }
-  .acct-link:hover { text-decoration: underline; }
-
-  .reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 14px; }
-  .reel { text-decoration: none; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .thumb {
-    position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 10px; overflow: hidden;
-    background: var(--panel-2); border: 1px solid var(--line);
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-  a.reel:hover .thumb img { transform: scale(1.04); }
-  a.reel:hover .thumb { border-color: rgba(255, 181, 71, .5); }
-  .views, .flag {
-    position: absolute; left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 500;
-    padding: 3px 8px; border-radius: 6px; background: rgba(13, 12, 17, .82); color: var(--text);
-  }
-  .views { bottom: 8px; }
-  .views.hot { background: var(--amber); color: #1a1206; }
-  .flag { top: 8px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); border: 1px solid rgba(255, 181, 71, .4); }
-  .reel .cap { font-size: 14px; line-height: 1.4; }
-  .reel .cap .t {
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
-    overflow: hidden; min-height: 2.8em;
-  }
-  .reel .cap small {
-    display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-
-  .reels.su-grid { grid-template-columns: 2.3fr 2.3fr 1fr 1fr; align-items: start; }
-  .su-grid .big { grid-row: span 2; }
-  .su-grid .big .cap { font-size: 17px; }
-  .su-grid .big .cap .t { font-family: var(--display); font-weight: 700; }
-  .su-grid .big .cap small { font-size: 12px; }
-  .stats { margin-top: 22px; display: grid; gap: 12px; }
-  .stats-label, .stats-now { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
-  .stats-label { text-transform: uppercase; letter-spacing: .1em; }
-  .stats-now b { color: var(--text); font-weight: 500; }
-  .stat-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 32px; }
-  .stat-row div { display: grid; gap: 2px; }
-  .stat-row b { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 34px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .stat-row div:first-child b { color: var(--amber); font-size: clamp(38px, 5vw, 52px); }
-  .stat-row span { font-size: 13px; color: var(--muted); }
-  .stat-row div { align-content: end; }
-  .reels-label { margin-block: 28px 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .reels-label b { color: var(--amber); font-weight: 500; }
-
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; }
-  .pair .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-  /* hosted players */
-  .vplayer { position: relative; }
-  .vplayer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-  .vplayer.wide { aspect-ratio: 16 / 9; }
-  .vplayer.wide video { object-fit: contain; }
-  .bigplay {
-    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; z-index: 2;
-    border: 0; cursor: pointer; background: var(--amber); color: #1a1206; font-size: 22px; padding-left: 4px;
-    box-shadow: 0 0 0 8px rgba(255, 181, 71, .2); transition: transform .15s;
-  }
-  .bigplay:hover { transform: scale(1.06); }
-  .vplayer.playing .bigplay { display: none; }
-  .vplayer.loading .bigplay { font-size: 0; }
-  .vplayer.loading .bigplay::after {
-    content: ""; position: absolute; inset: 18px; border-radius: 50%;
-    border: 3px solid rgba(26, 18, 6, .25); border-top-color: #1a1206; animation: spin .8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .vplayer .err {
-    position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; font-size: 12px; font-family: var(--mono);
-    background: rgba(13, 12, 17, .9); color: var(--text); padding: 8px 10px; border-radius: 6px;
-  }
-
-  /* long-form */
-  .longform { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-  .lf { display: grid; gap: 12px; min-width: 0; }
-  .lf .frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-  .lf-bar {
-    display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--panel);
-    border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted);
-  }
-  .lf-bar button {
-    background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; cursor: pointer;
-    font-family: var(--mono); font-size: 12px; padding: 5px 9px; flex: none;
-  }
-  .lf-bar button:hover { border-color: var(--amber); color: var(--amber); }
-  .lf-bar input[type=range] { flex: 1; min-width: 0; accent-color: var(--amber); }
-  .lf-bar .time { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .lf .cap { font-size: 15px; }
-  .lf .cap small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
-  a.lf-link { text-decoration: none; }
-  a.lf-link .frame { position: relative; aspect-ratio: 16 / 9; }
-  a.lf-link img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; transition: opacity .2s; }
-  a.lf-link:hover img { opacity: 1; }
-  a.lf-link .open {
-    position: absolute; right: 10px; bottom: 10px; font-family: var(--mono); font-size: 12px;
-    background: var(--amber); color: #1a1206; padding: 6px 10px; border-radius: 6px;
-  }
-
-  /* motion graphics */
-  .mg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 14px; }
-  .jl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; }
-  .pair .reels.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .code-tag { color: var(--cyan); }
-
-  /* AI edits & personal */
-  .ai {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; align-items: center;
-    background: linear-gradient(135deg, rgba(95, 212, 230, .08), transparent 55%), var(--panel);
-    border: 1px solid var(--line); border-radius: 14px; padding: 28px;
-  }
-  .ai h3 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; letter-spacing: -.02em; margin-block: 10px 12px; }
-  .ai p { color: var(--muted); }
-  .ai .stat-row { margin-top: 20px; }
-  .stills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-decoration: none; }
-  .stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
-  .stills img:first-child { grid-column: 1 / -1; }
-  .stills:hover img { border-color: rgba(95, 212, 230, .5); }
-  .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .photo-set { display: grid; gap: 10px; text-decoration: none; min-width: 0; }
-  .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .mosaic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; display: block; filter: saturate(.95); transition: filter .2s, transform .2s; }
-  .photo-set:hover .mosaic img { filter: saturate(1.1); transform: translateY(-2px); }
-  .photo-set .cap { font-size: 14px; line-height: 1.4; }
-  .photo-set .cap small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-  /* quote cards */
-  .quotes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .qcard { display: grid; gap: 10px; background: none; border: 0; padding: 0; text-align: left; color: inherit; cursor: zoom-in; font: inherit; }
-  .qcard img {
-    width: 100%; aspect-ratio: 2160 / 2440; object-fit: cover; border-radius: 10px; border: 1px solid var(--line);
-    display: block; transition: transform .25s, border-color .25s;
-  }
-  .qcard:hover img { transform: translateY(-3px); border-color: rgba(255, 110, 199, .5); }
-  .qcard span { font-size: 13px; color: var(--muted); line-height: 1.4; }
-  .qcard span b { color: var(--text); font-weight: 500; display: block; font-size: 14px; }
-  .lightbox {
-    position: fixed; inset: 0; z-index: 50; background: rgba(8, 7, 11, .92); display: grid; place-items: center;
-    padding: 24px 16px; cursor: zoom-out;
-  }
-  .lightbox img { max-width: min(640px, 100%); max-height: 88vh; width: auto; border-radius: 10px; }
-  .lightbox button {
-    position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; background: var(--panel); color: var(--text);
-    border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 13px; padding: 8px 12px; cursor: pointer;
-  }
-
-  .own {
-    margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px;
-    background:
-      linear-gradient(135deg, rgba(255, 181, 71, .10), transparent 55%),
-      var(--panel);
-    border: 1px solid rgba(255, 181, 71, .35); border-radius: 14px; padding: 28px;
-  }
-  .own h3 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.02em; margin-block: 10px 12px; }
-  .own p { color: var(--muted); }
-  .own .handle-link { font-family: var(--mono); font-size: 14px; color: var(--amber); text-decoration: none; }
-  .own .handle-link:hover { text-decoration: underline; }
-  .campaigns { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: center; }
-  .campaigns li {
-    display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
-    background: rgba(13, 12, 17, .55); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
-  }
-  .campaigns .k { font-family: var(--mono); font-size: 11px; color: var(--amber); text-transform: uppercase; letter-spacing: .1em; }
-  .campaigns b { font-weight: 600; display: block; }
-  .campaigns small { color: var(--muted); font-size: 13px; }
-
-  /* ---------- video: process ---------- */
-  .process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; counter-reset: step; }
-  .process li {
-    counter-increment: step; background: var(--panel); padding: 20px 18px 22px; position: relative;
-    border-top: 3px solid var(--amber);
-  }
-  .process li:first-child { border-radius: 0 0 0 10px; }
-  .process li:last-child { border-radius: 0 0 10px 0; }
-  .process li::before {
-    content: "0" counter(step); font-family: var(--mono); font-size: 12px; color: var(--amber); display: block; margin-bottom: 10px;
-  }
-  .process b { display: block; font-family: var(--display); font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-  .process span { color: var(--muted); font-size: 14px; line-height: 1.5; display: block; }
-
-  /* ---------- video: capabilities ---------- */
-  .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-  .skill { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
-  .skill .k { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
-  .skill .k.code { color: var(--cyan); }
-  .skill h3 { font-size: 18px; margin-bottom: 6px; }
-  .skill p { color: var(--muted); font-size: 15px; }
-
-  .credits { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-  .credits .label { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-  .credit { display: inline-flex; gap: 8px; align-items: baseline; font-size: 15px; }
-  .credit em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--amber); }
-  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  /* ---------- bridge ---------- */
-  .bridge { padding-block: 72px; }
-  .bridge-inner {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: center;
-  }
-  .bridge h2 { font-size: clamp(28px, 4vw, 40px); }
-  .bridge h2 .a { color: var(--amber); }
-  .bridge h2 .c { color: var(--cyan); }
-  .bridge p { color: var(--muted); font-size: 17px; }
-  .bridge p b { color: var(--text); font-weight: 500; }
-
-  /* ---------- code ---------- */
-  .edu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .window { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .win-bar {
-    display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line);
-    font-family: var(--mono); font-size: 12px; color: var(--muted);
-  }
-  .dots { display: inline-flex; gap: 6px; }
-  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-  .win-bar .file { color: var(--cyan); }
-  .win-body { padding: 22px; display: grid; gap: 14px; }
-  .win-body .when { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .win-body h3 { font-size: 22px; }
-  .win-body p { color: var(--muted); font-size: 15px; }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
-  .badge {
-    font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 6px;
-    background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(95, 212, 230, .3);
-  }
-  .win-body ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
-
-  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .proj {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .proj.feature { grid-column: 1 / -1; border-color: rgba(95, 212, 230, .4);
-    background: linear-gradient(135deg, rgba(95, 212, 230, .09), transparent 60%), var(--panel);
-    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center;
-  }
-  .proj .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .proj .role { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .proj p { color: var(--muted); font-size: 15px; }
-  .proj .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .proj .stack span { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; border-radius: 5px; }
-  .proj.feature h3 { font-size: clamp(26px, 3.5vw, 34px); font-weight: 800; }
-  .award {
-    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--ink);
-    background: var(--cyan); padding: 5px 10px; border-radius: 6px; width: fit-content;
-  }
-  .kalman { font-family: var(--mono); font-size: 12px; color: var(--muted); background: rgba(13,12,17,.6); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; line-height: 1.7; white-space: pre; }
-  .kalman .cm { color: #6d6680; }
-  .kalman .kw { color: var(--cyan); }
-  .kalman .fn { color: #c7b8ff; }
-
-  .code-block {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-  }
-  .code-block pre {
-    margin: 0; padding: 22px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; color: var(--text);
-    counter-reset: ln;
-  }
-  .code-block .ln { display: block; }
-  .code-block .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 2.4em; color: #4a4458; user-select: none; }
-  .t-kw { color: var(--cyan); }
-  .t-key { color: #c7b8ff; }
-  .t-str { color: #ffd79c; }
-  .t-cm { color: #6d6680; font-style: italic; }
-
-  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-  .certs li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: baseline; }
-  .certs li span { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
-  .certs li.win b { color: var(--cyan); font-weight: 500; }
-
-  /* ---------- contact ---------- */
-  .contact-top { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 48px; align-items: end; }
-  .portrait { position: relative; margin: 0; }
-  .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); display: block; }
-  .portrait figcaption {
-    position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: 11px;
-    background: rgba(13, 12, 17, .8); padding: 4px 8px; border-radius: 6px; color: var(--muted);
-  }
-  .contact h2 { font-size: clamp(44px, 8vw, 96px); letter-spacing: -.035em; }
-  .contact p.lead { color: var(--muted); font-size: 18px; margin-top: 18px; max-width: 32em; }
-  .contact-grid { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .ctile {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
-    display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0;
-  }
-  a.ctile:hover { border-color: var(--muted); }
-  .ctile .k { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
-  .ctile .v { font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; user-select: all; }
-  .copy {
-    align-self: flex-start; font-family: var(--mono); font-size: 12px; cursor: pointer;
-    background: var(--amber); color: #1a1206; border: 0; border-radius: 6px; padding: 7px 12px;
-  }
-  footer { border-top: 1px solid var(--line); padding-block: 28px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 900px) {
-    .hero-grid, .sec-head, .own, .bridge-inner, .edu-grid, .proj.feature { grid-template-columns: 1fr; }
-    .monitor { justify-self: start; }
-    .accounts { grid-template-columns: 1fr 1fr; }
-    .process { grid-template-columns: 1fr 1fr; }
-    .process li { border-radius: 0 !important; }
-    .caps, .certs { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .pair, .longform { grid-template-columns: 1fr; }
-    .reels.su-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .su-grid .big { grid-row: auto; }
-    .pair > div + div { margin-top: 56px; }
-    .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ai, .photos { grid-template-columns: 1fr; }
-    .mg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .jl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .contact-top { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 28px; }
-    section { padding-block: 72px; }
-  }
-  @media (max-width: 600px) {
-    .navlinks { gap: 14px; font-size: 12px; }
-    .navlinks .opt { display: none; }
-    .hero { padding-block: 40px 24px; }
-    .accounts, .projects, .process { grid-template-columns: 1fr; }
-    .skill { grid-template-columns: 1fr; gap: 6px; }
-    .tl-body { --label: 30px; }
-    .clip { padding: 0 5px; font-size: 10px; }
-    .ruler .lane span:nth-child(even) { visibility: hidden; }
-    .reels, .mg-grid, .jl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pair .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .pair .reels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero-stats { gap: 18px; }
-    .marquee span { font-size: 17px; }
-    .pair .reel .cap { font-size: 12px; }
-    .contact-top { grid-template-columns: 1fr; }
-    .portrait { max-width: 240px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .marquee { animation: none; flex-wrap: wrap; width: auto; padding-inline: 20px; row-gap: 8px; }
-    .rec::before { animation: none; }
-    a.reel:hover .thumb img, .qcard:hover img, .photo-set:hover .mosaic img { transform: none; }
-    .vplayer.loading .bigplay::after { animation-duration: 2s; }
-  }
-</style>
-<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..112,400..700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=617e78bf">
+<noscript><style>.bar{position:absolute}</style></noscript>
 </head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <a class="mark" href="#top"><span class="logo" aria-hidden="true">NG</span>Nehemiah Garcia</a>
-    <div class="navlinks">
-      <a href="#video">Video</a>
-      <a href="#code">Code</a>
-      <a class="hire" href="#contact">Hire me</a>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="bar" style="--tone:#F4F1EA">
+  <a class="mark" href="#top"><svg class="ng" viewBox="0 0 146 100" aria-hidden="true"><path class="n" d="M0 0H30L58 46V0H88V100H54L26 54V100H0Z"/><path class="g" d="M84 0H146V27H88V73L128 50L112.3 41H146V100H84Z"/><path class="p" d="M88 27L128 50L88 73Z"/></svg><span>Nehemiah <br>Garcia</span></a>
+  <nav aria-label="Main"><a href="#work">Video</a><a href="#experience">Experience</a><a href="archive/#code">Code</a><a class="hire" href="#contact">Hire me</a></nav>
+</div>
+<header class="open" id="top" data-tone="light">
+  <video class="reel" id="reel" muted playsinline loop preload="auto" data-wide="media/open/people-wide.mp4" data-phone="media/open/people-phone.mp4" data-still-wide="media/open/people-wide.webp" data-still-phone="media/open/people-phone.webp" aria-label="A reel of the people Nehemiah has edited for. No sound."></video><noscript><style>#reel { display: none; } noscript, noscript picture { display: contents; }</style><picture><source media="(max-width: 860px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 9/10)" srcset="media/open/people-phone.webp"><img class="reel" src="media/open/people-wide.webp" alt=""></picture></noscript>
+  <div class="who">
+    <div class="top-line">
+      <p class="role">Short-form video editor &amp; motion designer <span><i>·</i> Remote from Manila</span></p>
+      <h1><span><i>Nehemiah Garcia</i></span></h1>
+      <p class="views"><span><i>21M+ views</i></span></p>
+    </div>
+    <div class="offer">
+      <p class="pitch">I turn long podcasts, interviews and talking-head footage into <b>short clips and ads people watch to the end</b>, for founders, coaches and brands in the US and Spanish-speaking markets. I&nbsp;have a <b>Computer Science degree</b> and build my own motion graphics in code.</p>
+      <div class="act"><a class="solid" href="#work">See the work</a><a class="ghost" href="#contact">Book an edit</a></div>
     </div>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="avail">Taking on new clients · November 2026</span>
-        <div class="eyebrow">Short-form video editor &amp; motion designer · Remote from Manila</div>
-        <h1><span>Nehemiah</span><span class="last">Garcia</span></h1>
-        <p class="lede">
-          I turn long podcasts, interviews and talking-head footage into <span class="a">short clips and ads people watch to the end</span>,
-          for founders, coaches and brands in the US and Spanish-speaking markets. With a <span class="c">Computer Science degree</span>,
-          I build custom motion graphics in code, so nothing looks like a template.
-        </p>
-        <div class="ctas">
-          <a class="btn amber" href="#video">▶ See the work</a>
-          <a class="btn cyan" href="#contact">Book an edit →</a>
-        </div>
-        <div class="hero-stats">
-          <div><b>7.2M</b><span>views in 60 days</span></div>
-          <div><b>4.4M</b><span>on my top 3 clips</span></div>
-          <div><b>EN · ES</b><span>English + Spanish edits</span></div>
-        </div>
-      </div>
-
-      <figure class="monitor" style="margin:0">
-        <div class="monitor-bar"><span>SAMPLE EDIT · 9:16</span><span class="rec">PLAY</span></div>
-        <div class="screen vplayer" id="heroPlayer">
-          <video id="reel" data-src="media/mason-maggio.mp4" poster="media/mason-maggio.jpg" muted loop playsinline></video>
-          <button class="bigplay" type="button" aria-label="Play sample edit">▶</button>
-          <button class="sound" id="sound" type="button" aria-pressed="false">🔇 Tap for sound</button>
-        </div>
-        <figcaption class="monitor-cap">
-          <b>Mason Maggio: NASCAR's next rookie of the year</b>
-          <span>Success Unlocked · hook, captions, b-roll, pacing</span>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="timeline" aria-hidden="true">
-      <div class="tl-head">
-        <span class="tc" id="tc">00:00:11:12</span>
-        <span>SEQ_portfolio_final_v3 · 1080×1920 · 30fps</span>
-      </div>
-      <div class="tl-body" id="tl">
-        <div class="ruler"><span></span>
-          <div class="lane"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span><span>00:30</span></div>
-        </div>
-        <div class="track"><span class="tname">T1</span>
-          <div class="lane">
-            <div class="clip" style="left:0;width:13%">HOOK TITLE</div>
-            <div class="clip" style="left:14%;width:40%">CAPTIONS · auto + fixed</div>
-            <div class="clip" style="left:80%;width:19%">CTA</div>
-          </div>
-        </div>
-        <div class="track"><span class="tname">V2</span>
-          <div class="lane">
-            <div class="clip code" style="left:54%;width:26%">remotion/Explainer.tsx</div>
-          </div>
-        </div>
-        <div class="track"><span class="tname">V1</span>
-          <div class="lane">
-            <div class="clip solid" style="left:0;width:13%">HOOK</div>
-            <div class="clip solid" style="left:13.3%;width:27%">INTERVIEW_A.mp4</div>
-            <div class="clip solid" style="left:40.6%;width:13%">B-ROLL</div>
-            <div class="clip solid" style="left:80%;width:19%">OUTRO</div>
-          </div>
-        </div>
-        <div class="track"><span class="tname">A1</span>
-          <div class="lane"><div class="wave" id="wave"></div></div>
-        </div>
-        <div class="playhead" id="playhead"></div>
-      </div>
-    </div>
+  <div class="line">
+    <button class="hold" type="button" aria-pressed="false" aria-label="Pause the reel"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg></button>
+    <ol class="cuts">
+      <li><button type="button" data-n="202"><span class="film" style="background-image:url(media/open/cut-maggio.webp)"></span><b>Mason Maggio</b><em>NASCAR driver</em></button></li>
+      <li><button type="button" data-n="96"><span class="film" style="background-image:url(media/open/cut-trixy.webp)"></span><b>Trixy Castro</b><em>Success Unlocked</em></button></li>
+      <li><button type="button" data-n="86"><span class="film" style="background-image:url(media/open/cut-dominique.webp)"></span><b>Dominique Wilkins</b><em>NBA Hall of Famer</em></button></li>
+      <li><button type="button" data-n="72"><span class="film" style="background-image:url(media/open/cut-jimmy.webp)"></span><b>Jimmy May</b><em>Former Navy SEAL</em></button></li>
+      <li><button type="button" data-n="92"><span class="film" style="background-image:url(media/open/cut-escuela.webp)"></span><b>La Escuela Nueva</b><em>In Spanish</em></button></li>
+      <li><button type="button" data-n="126"><span class="film" style="background-image:url(media/open/cut-brandly.webp)"></span><b>Doctors and founders</b><em>The Brandly &amp; Co.</em></button></li>
+      <li><button type="button" data-n="84"><span class="film" style="background-image:url(media/open/cut-nick.webp)"></span><b>Nick Dahlberg</b><em>Jung Labs</em></button></li>
+    </ol>
+    <i class="head" aria-hidden="true"></i>
   </div>
 </header>
-
-<div class="trusted" aria-label="Clients and campaigns">
-  <div class="wrap"><span class="label">Edited for</span></div>
-  <div class="trusted-mask">
-    <div class="marquee" aria-hidden="true">
-      <span>Jung Labs</span><span>Success Unlocked</span><span>Trixy Castro</span><span>Homey PH</span><span>La Escuela Nueva</span><span>Del Monte × Vice Ganda</span><span>Sienna Spiro × Stell</span><span>Navotas Film Festival</span>
-      <span>Jung Labs</span><span>Success Unlocked</span><span>Trixy Castro</span><span>Homey PH</span><span>La Escuela Nueva</span><span>Del Monte × Vice Ganda</span><span>Sienna Spiro × Stell</span><span>Navotas Film Festival</span>
-    </div>
-  </div>
-  <p class="wrap" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Edited for Jung Labs, Success Unlocked, Trixy Castro, Homey PH, La Escuela Nueva, Del Monte × Vice Ganda, Sienna Spiro × Stell, and the Navotas Film Festival.</p>
-</div>
-
-<!-- ================= VIDEO ================= -->
-<section id="video">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="tag">Track A</div>
-        <h2>Video editing</h2>
-      </div>
-      <p>I create and manage short-form content on TikTok, Instagram, YouTube and Facebook. Most of my work is cutting long-form videos, podcasts, webinars and interviews into clips: I find the hook, trim for retention, add captions and fix the pacing. I also edit full long-form videos for YouTube.</p>
-    </div>
-
-    <div class="group">
-      <div class="own">
-        <div>
-          <span class="chip">My own account · TikTok</span>
-          <h3>The Vlog Bites</h3>
-          <p>My independent clipping account, where I test hooks and formats on Filipino pop culture. It has also landed paid campaigns with brands and artists.</p>
-          <div class="stats">
-            <span class="stats-label">First 60 days · May 28 – Jul 26, 2026</span>
-            <div class="stat-row">
-              <div><b>7.2M</b><span>post views</span></div>
-              <div><b>238.8K</b><span>likes</span></div>
-              <div><b>13.6K</b><span>shares</span></div>
-            </div>
-            <span class="stats-now">Today: <b>5,334</b> followers · <b>528.1K</b> total likes</span>
-          </div>
-          <p style="margin-top:16px"><a class="handle-link" href="https://www.tiktok.com/@thevlogbites" target="_blank" rel="noopener">@thevlogbites ↗</a></p>
-        </div>
-        <ul class="campaigns">
-          <li><span class="k">Brand</span><div><b>Del Monte Philippines × Vice Ganda</b><small>Paid clipping campaign via Whop</small></div></li>
-          <li><span class="k">Music</span><div><b>Stell Ajero × Sienna Spiro</b><small>Artist campaign</small></div></li>
-        </ul>
-      </div>
-      <p class="reels-label">Top clips · <b>4.4M</b> views across the first three</p>
-      <div class="reels">
-        <a class="reel" href="https://www.tiktok.com/@thevlogbites/video/7660822244444228872" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7660822244444228872.jpg" alt="" loading="lazy"><span class="views hot">▶ 2.5M</span></div>
-          <div class="cap"><span class="t">Mom finds out her daughter kissed a guy</span><small>Laude family</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@thevlogbites/video/7667539117760204040" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7667539117760204040.jpg" alt="" loading="lazy"><span class="views hot">▶ 1M</span></div>
-          <div class="cap"><span class="t">Jay R on ASAP favoritism</span><small>Pop culture clip</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@thevlogbites/video/7667645117691415816" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7667645117691415816.jpg" alt="" loading="lazy"><span class="views hot">▶ 943.4K</span></div>
-          <div class="cap"><span class="t">5 kids, 2 wives, and a secret</span><small>Pop culture clip</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@thevlogbites/video/7664796552904461586" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7664796552904461586.jpg" alt="" loading="lazy"><span class="flag">Campaign</span><span class="views">▶ 408.5K</span></div>
-          <div class="cap"><span class="t">Del Monte × Vice Ganda</span><small>Paid campaign via Whop</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@thevlogbites/video/7672738782604512530" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7672738782604512530.jpg" alt="" loading="lazy"><span class="flag">Campaign</span></div>
-          <div class="cap"><span class="t">Sienna Spiro × Stell</span><small>Artist campaign</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@thevlogbites/video/7673078462298688775" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7673078462298688775.jpg" alt="" loading="lazy"><span class="views">▶ 22.8K</span></div>
-          <div class="cap"><span class="t">Toni on years of rejections</span><small>Featured edit</small></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-head">
-        <div><h3>Jung Labs · Nick Dahlberg</h3><p class="sub-line">Reels and paid ad creatives for an e-commerce mentor with 58K+ followers. Every ad gets its own concept and signature graphic, built to his brand book. The first two are live on his Instagram; the rest play right here.</p></div>
-        <div class="links">
-          <a class="acct-link" href="https://www.instagram.com/jung.labs/" target="_blank" rel="noopener">@jung.labs ↗</a>
-        </div>
-      </div>
-      <div class="jl-grid">
-        <a class="reel" href="https://www.instagram.com/reel/Deogqr6SQng/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/ig/Deogqr6SQng.jpg" alt="" loading="lazy"><span class="flag">Live</span></div>
-          <div class="cap"><span class="t">If we haven’t met, I’m Nick</span><small>Instagram Reel · Oct 18, 2026</small></div>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DerVltfS8OR/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/ig/DerVltfS8OR.jpg" alt="" loading="lazy"><span class="flag">Live</span></div>
-          <div class="cap"><span class="t">The most common beginner pattern</span><small>Instagram Reel · Oct 19, 2026</small></div>
-        </a>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/junglabs/vox-bad-day.mp4" poster="media/junglabs/vox-bad-day.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play The Daily Ledger ad">▶</button></div>
-          <figcaption class="cap"><span class="t">The Daily Ledger</span><small>Newspaper-collage ad · 1:25</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/junglabs/collage.mp4" poster="media/junglabs/collage.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play $1,000 a day ad">▶</button></div>
-          <figcaption class="cap"><span class="t">$1,000 a day</span><small>Paper-cut collage ad · 2:15</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/junglabs/research-board.mp4" poster="media/junglabs/research-board.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Research the pain ad">▶</button></div>
-          <figcaption class="cap"><span class="t">Research the pain</span><small>Sticky-note research board · 2:31</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/junglabs/dm-thread.mp4" poster="media/junglabs/dm-thread.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Is this legit ad">▶</button></div>
-          <figcaption class="cap"><span class="t">“Is this legit?”</span><small>Student-proof DM thread · 0:52</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/junglabs/brand-ad.mp4" poster="media/junglabs/brand-ad.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Free time brand ad">▶</button></div>
-          <figcaption class="cap"><span class="t">More free time than a 9–5</span><small>Brand ad · data graphics · 2:09</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/junglabs/vox-ledger.mp4" poster="media/junglabs/vox-ledger.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Understand the pain ad">▶</button></div>
-          <figcaption class="cap"><span class="t">What most beginners miss</span><small>Vox-style explainer ad · 2:34</small></figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-head">
-        <div><h3>Success Unlocked</h3><p class="sub-line">Short-form clips from full interview episodes: hook first, subtitled, key words in the brand’s pink. The first two play right here.</p></div>
-        <div class="links">
-          <a class="acct-link" href="https://www.tiktok.com/@successunlocked_official" target="_blank" rel="noopener">TikTok ↗</a>
-          <a class="acct-link" href="https://www.tiktok.com/@successunlockedenespanol" target="_blank" rel="noopener">TikTok (Español) ↗</a>
-          <a class="acct-link" href="https://www.instagram.com/successunlockedenespanol" target="_blank" rel="noopener">Instagram (Español) ↗</a>
-        </div>
-      </div>
-      <div class="reels su-grid">
-        <figure class="reel big" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/andy-levine.mp4" poster="media/andy-levine.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Andy Levine clip">▶</button></div>
-          <figcaption class="cap"><span class="t">Andy Levine: Built on Belonging</span><small>0:59 · plays here</small></figcaption>
-        </figure>
-        <figure class="reel big" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/mason-maggio.mp4" poster="media/mason-maggio.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Mason Maggio clip">▶</button></div>
-          <figcaption class="cap"><span class="t">Mason Maggio: NASCAR's next rookie of the year</span><small>0:40 · plays here</small></figcaption>
-        </figure>
-        <a class="reel" href="https://www.tiktok.com/@successunlocked_official/video/7662812579152022798" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7662812579152022798.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">They stole from him and lied</span><small>Dominique Wilkins · TikTok</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@successunlocked_official/video/7686512100138552590" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7686512100138552590.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Leadership goes beyond titles</span><small>Trixy Castro · TikTok</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@successunlocked_official/video/7679461218611957006" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7679461218611957006.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Nobody can give you confidence</span><small>Dominique Wilkins · TikTok</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@successunlocked_official/video/7686241726826122510" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7686241726826122510.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Ideas mean nothing without execution</span><small>Trixy Castro · TikTok</small></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="group pair">
-      <div>
-        <div class="group-head">
-          <div><h3>La Escuela Nueva</h3><p class="sub-line">Spanish-language TikTok</p></div>
-          <a class="acct-link" href="https://www.tiktok.com/@laescuelanueva_" target="_blank" rel="noopener">@laescuelanueva_ ↗</a>
-        </div>
-        <div class="reels">
-        <a class="reel" href="https://www.tiktok.com/@laescuelanueva_/video/7680598130332601614" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7680598130332601614.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Tu marca no es solo un logotipo</span><small>TikTok · ES</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@laescuelanueva_/video/7679051446091894030" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7679051446091894030.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Evento en vivo con La Loba</span><small>TikTok · ES</small></div>
-        </a>
-        <a class="reel" href="https://www.tiktok.com/@laescuelanueva_/video/7678024678006377741" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/tt/7678024678006377741.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">¿Autoempleo o negocio?</span><small>TikTok · ES</small></div>
-        </a>
-        </div>
-      </div>
-      <div>
-        <div class="group-head">
-          <div><h3>Trixy Castro</h3><p class="sub-line">Talking-head reels, English + Español</p></div>
-          <div class="links">
-            <a class="acct-link" href="https://www.instagram.com/trixycastro" target="_blank" rel="noopener">Instagram ↗</a>
-            <a class="acct-link" href="https://www.tiktok.com/@trixycastroespanol" target="_blank" rel="noopener">TikTok (Español) ↗</a>
-          </div>
-        </div>
-        <div class="reels four">
-        <a class="reel" href="https://www.instagram.com/reel/DekTTvQiAzA/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/ig/DekTTvQiAzA.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">If your clients don’t make money</span><small>Instagram Reel</small></div>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DdZYogzlCLh/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/ig/DdZYogzlCLh.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Dolly Parton didn’t wait on good luck</span><small>Instagram Reel</small></div>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DcmSHbElEgn/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/ig/DcmSHbElEgn.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Shift your mindset, shift your reality</span><small>Instagram Reel</small></div>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DcliQjjDBa9/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="media/ig/DcliQjjDBa9.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Alone in NYC, no meetings</span><small>Instagram Reel</small></div>
-        </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-head">
-        <div><h3>Long-form</h3><p class="sub-line">Full edits: structure, pacing, cleanup, captions and graphics.</p></div>
-      </div>
-      <div class="longform">
-        <div class="lf">
-          <div class="frame">
-            <div class="vplayer wide" id="hhf">
-              <video playsinline poster="media/hhf/poster.jpg"></video>
-              <button class="bigplay" type="button" aria-label="Play The Human Highlight Film">▶</button>
-            </div>
-            <div class="lf-bar">
-              <button type="button" class="lf-pp" aria-label="Play or pause">▶</button>
-              <input type="range" class="lf-seek" id="hhf-seek" min="0" max="522.3" step="0.1" value="0" aria-label="Seek">
-              <span class="time">0:00 / 8:42</span>
-              <button type="button" class="lf-fs" aria-label="Fullscreen">⛶</button>
-            </div>
-          </div>
-          <div class="cap"><span class="t">The Human Highlight Film</span><small>Trixy Castro sits down with Dominique Wilkins · 8:42 · plays here</small></div>
-        </div>
-        <a class="lf lf-link" href="https://drive.google.com/file/d/1uGTfAcfpKbQROjZL7s5LegiO92qqmpMl/view" target="_blank" rel="noopener">
-          <div class="frame"><img src="media/adam-dorfman.jpg" alt="" loading="lazy"><span class="open">Watch on Google Drive ↗</span></div>
-          <div class="cap"><span class="t">Adam Dorfman: Built From the Ground Up</span><small>Full Success Unlocked episode</small></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-head">
-        <div><h3>Motion graphics</h3><p class="sub-line">Built in code with <span class="code-tag">Remotion</span> (React). Every animation, card and transition is a component, not a template.</p></div>
-      </div>
-      <div class="mg-grid">
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/motion/su-docuseries.mp4" poster="media/motion/su-docuseries.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Success Unlocked docu-series explainer">▶</button></div>
-          <figcaption class="cap"><span class="t">Success Unlocked docu-series explainer</span><small>UI explainer · 0:45</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/motion/door-is-open.mp4" poster="media/motion/door-is-open.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play The Door Is Open">▶</button></div>
-          <figcaption class="cap"><span class="t">The Door Is Open</span><small>2.5D launch · 0:30</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/motion/su-explainer.mp4" poster="media/motion/su-explainer.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play Success Unlocked platform explainer">▶</button></div>
-          <figcaption class="cap"><span class="t">Success Unlocked platform explainer</span><small>UI explainer · VO · 1:02</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/motion/escuela-explainer.mp4" poster="media/motion/escuela-explainer.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play La Escuela Nueva explainer">▶</button></div>
-          <figcaption class="cap"><span class="t">La Escuela Nueva explainer</span><small>Character + UI · Español · 1:02</small></figcaption>
-        </figure>
-        <figure class="reel" style="margin:0">
-          <div class="thumb vplayer"><video data-src="media/motion/no-digas.mp4" poster="media/motion/no-digas.jpg" playsinline controls></video><button class="bigplay" type="button" aria-label="Play “No digas”: sales words reel">▶</button></div>
-          <figcaption class="cap"><span class="t">“No digas”: sales words reel</span><small>Kinetic type · Español · 0:47</small></figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-head">
-        <div><h3>AI edits &amp; personal work</h3><p class="sub-line">Experiments on my personal TikTok.</p></div>
-        <a class="acct-link" href="https://www.tiktok.com/@garcianehemiah_" target="_blank" rel="noopener">@garcianehemiah_ ↗</a>
-      </div>
-      <div class="ai">
-        <div>
-          <span class="chip">AI edit · TikTok</span>
-          <h3>Solving Batang Quiapo’s Problem</h3>
-          <p>An AI edit that puts me inside scenes from <i>Batang Quiapo</i>, stepping in to settle the show’s drama my own way. It’s a fan edit that took off.</p>
-          <div class="stat-row">
-            <div><b>570.1K</b><span>views</span></div>
-            <div><b>14K</b><span>likes</span></div>
-            <div><b>4.6K</b><span>shares</span></div>
-          </div>
-          <p style="margin-top:18px"><a class="acct-link" href="https://www.tiktok.com/@garcianehemiah_/video/7660476607655578888" target="_blank" rel="noopener">Watch on TikTok ↗</a></p>
-        </div>
-        <a class="stills" href="https://www.tiktok.com/@garcianehemiah_/video/7660476607655578888" target="_blank" rel="noopener" aria-label="Watch Solving Batang Quiapo’s Problem on TikTok">
-          <img src="media/personal/bq-2.jpg" alt="Still from the AI edit" loading="lazy">
-          <img src="media/personal/bq-1.jpg" alt="" loading="lazy">
-          <img src="media/personal/bq-3.jpg" alt="" loading="lazy">
-        </a>
-      </div>
-
-      <p class="reels-label">Photography</p>
-      <div class="photos">
-        <a class="photo-set" href="https://www.tiktok.com/@garcianehemiah_/photo/7463426522825624840" target="_blank" rel="noopener">
-          <div class="mosaic"><img src="media/personal/campus-1.jpg" alt="" loading="lazy"><img src="media/personal/campus-2.jpg" alt="" loading="lazy"><img src="media/personal/campus-3.jpg" alt="" loading="lazy"><img src="media/personal/campus-4.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">A day in 3rd-year CompSci</span><small>Photo set · 26 photos · TikTok</small></div>
-        </a>
-        <a class="photo-set" href="https://www.tiktok.com/@garcianehemiah_/photo/7462961802192620808" target="_blank" rel="noopener">
-          <div class="mosaic"><img src="media/personal/street-1.jpg" alt="" loading="lazy"><img src="media/personal/street-2.jpg" alt="" loading="lazy"><img src="media/personal/street-3.jpg" alt="" loading="lazy"><img src="media/personal/street-4.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><span class="t">Street photography</span><small>Photo set · 15 photos · TikTok</small></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="group" id="quotes">
-      <div class="group-head">
-        <div><h3>Quote cards</h3><p class="sub-line">Lines I pulled while reviewing full episodes, built as two-frame cards for carousels.</p></div>
-        <span class="note mono" style="font-size:12px;color:var(--muted)">tap to enlarge</span>
-      </div>
-      <div class="quotes">
-        <button class="qcard" type="button" data-full="media/quotes/mason-99.jpg"><img src="media/quotes/mason-99.jpg" alt="Quote card: Mason Maggio, “There’s a 99% chance you don’t make it.”" loading="lazy"><span><b>Mason Maggio</b>NASCAR’s Next Rookie of the Year</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/trixy-3b.jpg"><img src="media/quotes/trixy-3b.jpg" alt="Quote card: Trixy Castro, “So please, tell me I can’t.”" loading="lazy"><span><b>Trixy Castro</b>From a Guest House to $3 Billion</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/adam-fire.jpg"><img src="media/quotes/adam-fire.jpg" alt="Quote card: Adam Dorfman, “Our goal is to eventually fire everybody.”" loading="lazy"><span><b>Adam Dorfman</b>Built From the Ground Up</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/andy-life.jpg"><img src="media/quotes/andy-life.jpg" alt="Quote card: Andy Levine, “Live your life for that.”" loading="lazy"><span><b>Andy Levine</b>Built on Belonging</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/flora-110.jpg"><img src="media/quotes/flora-110.jpg" alt="Quote card: Flora Amiri, “From being a student to overseeing 110 employees.”" loading="lazy"><span><b>Flora Amiri</b>Built Beyond Sacrifice</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/daniel-numbers.jpg"><img src="media/quotes/daniel-numbers.jpg" alt="Quote card: Daniel Dorfman, “There are no bad real estate deals.”" loading="lazy"><span><b>Daniel Dorfman</b>The Truth About Building Wealth</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/mason-planb.jpg"><img src="media/quotes/mason-planb.jpg" alt="Quote card: Mason Maggio, “Plan B slowly becomes plan A.”" loading="lazy"><span><b>Mason Maggio</b>NASCAR’s Next Rookie of the Year</span></button>
-        <button class="qcard" type="button" data-full="media/quotes/trixy-two.jpg"><img src="media/quotes/trixy-two.jpg" alt="Quote card: Trixy Castro, “My first sale. I was two.”" loading="lazy"><span><b>Trixy Castro</b>From a Guest House to $3 Billion</span></button>
-      </div>
-    </div>
-
-    <div class="sub"><h3>How a clip gets made</h3><span class="note">long-form → short-form</span></div>
-    <ol class="process">
-      <li><b>Watch it all</b><span>I go through the full podcast, webinar or interview myself instead of relying only on pre-picked timestamps.</span></li>
-      <li><b>Find the hook</b><span>I pull moments that make sense on their own and put the strongest line in the first few seconds.</span></li>
-      <li><b>Trim for retention</b><span>I cut dead air and tangents, and tighten the pacing until there's no reason to scroll away.</span></li>
-      <li><b>Caption &amp; polish</b><span>I add captions, hook titles, graphics, color and sound, in English or Spanish.</span></li>
-      <li><b>Format &amp; revise</b><span>I export per platform, then apply the team's feedback to the next batch of clips.</span></li>
-    </ol>
-
-    <div class="sub"><h3>Beyond the cut</h3><span class="note">what the role grew into</span></div>
-    <div class="caps">
-      <div class="skill"><span class="k code">motion · code</span><div><h3>Remotion explainers</h3><p>A platform explainer for Success Unlocked and La Escuela Nueva, with the motion graphics written in code.</p></div></div>
-      <div class="skill"><span class="k">motion</span><div><h3>2.5D motion &amp; announcements</h3><p>Announcement videos with 2.5D motion graphics, plus countdown and promo assets.</p></div></div>
-      <div class="skill"><span class="k">long-form</span><div><h3>YouTube &amp; webinars</h3><p>Full-length edits covering structure, cleanup, captions and graphics. Zoom webinars and podcasts cut into clip series.</p></div></div>
-      <div class="skill"><span class="k">design</span><div><h3>Thumbnails &amp; quote cards</h3><p>YouTube thumbnails, including Spanish long-form. Quote cards made from hooks I found while reviewing footage.</p></div></div>
-      <div class="skill"><span class="k code">web · code</span><div><h3>HTML email creative</h3><p>Email designs for Success Unlocked and La Escuela Nueva, written in HTML.</p></div></div>
-      <div class="skill"><span class="k code">web · code</span><div><h3>Giveaway wheel website</h3><p>A spinning winner-picker site built for a Glam Day giveaway.</p></div></div>
-    </div>
-
-    <div class="credits">
-      <span class="label">Festival credits</span>
-      <span class="credit">Main Editor, 6th Navotas Film Festival <em>Nominee · Best Editing</em></span>
-      <span class="credit">Main Editor, POPCOM-NCR Documentary Festival</span>
-    </div>
-    <div class="credits">
-      <span class="label">Tools</span>
-      <div class="tools"><span class="chip">DaVinci Resolve</span><span class="chip">CapCut</span><span class="chip">Camtasia</span><span class="chip">Remotion</span><span class="chip">Claude</span><span class="chip">Codex</span></div>
-    </div>
+<main id="work">
+<section class="sec six " id="trixy" data-tone="dark" style="--bg:#EFDDE2;--fg:#350A20">
+  <figure class="film lead-film" style="--r:9/16"><a class="pic" href="media/film/people/trixy-teller.mp4" data-film data-title="I was the world’s worst teller" data-by="Trixy Castro" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-trixy.webp" data-src="media/loop/lead-trixy.mp4" aria-label="I was the world’s worst teller"></video><i class="tab len">0:50</i></a></figure>
+  <div class="rest">
+    <h2>Trixy Castro</h2>
+    <p class="lead">Talking-head reels, English + Español, for the founder and host of Success Unlocked.</p>
+    <div class="shelf"><figure class="film first" style="--r:9/16"><a class="pic" href="media/film/people/trixy-teller.mp4" data-film data-title="I was the world’s worst teller" data-by="Trixy Castro" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-trixy.webp" data-src="media/loop/lead-trixy-phone.mp4" aria-label="I was the world’s worst teller"></video><i class="tab len">0:50</i></a><figcaption><b>I was the world’s worst teller</b> <span>Talking head</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/trixy-fearless.mp4" data-film data-title="Be that fearless girl for others" data-by="Trixy Castro" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/trixy-fearless.webp" data-src="media/tile/trixy-fearless.mp4" aria-label="Be that fearless girl for others"></video><i class="tab len">0:46</i></a><figcaption><b>Be that fearless girl for others</b> <span>Podcast clip</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/trixy-leverage.mp4" data-film data-title="Debt equals leverage" data-by="Trixy Castro and Yaritza" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/trixy-leverage.webp" data-src="media/tile/trixy-leverage.mp4" aria-label="Debt equals leverage"></video><i class="tab len">0:30</i></a><figcaption><b>Debt equals leverage</b> <span>Paper-cut graphics</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/trixy-austin.mp4" data-film data-title="Teach what you know, learn what you don’t" data-by="Trixy Castro" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/trixy-austin.webp" data-src="media/tile/trixy-austin.mp4" aria-label="Teach what you know, learn what you don’t"></video><i class="tab len">0:18</i></a><figcaption><b>Teach what you know, learn what you don’t</b> <span>Voiceover reel</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/hhf/part0.mp4" data-film data-title="The Human Highlight Film" data-by="Trixy Castro with Dominique Wilkins" data-r="53/30" data-parts="media/hhf/part0.mp4,media/hhf/part1.mp4,media/hhf/part2.mp4"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/hhf-tall.webp" data-src="media/tile/hhf-tall.mp4" aria-label="The Human Highlight Film"></video><i class="tab len">8:42</i></a><figcaption><b>The Human Highlight Film</b> <span>With Dominique Wilkins</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/trixy-desk.mp4" data-film data-title="All I had was a phone and a desk" data-by="Trixy Castro" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/trixy-desk.webp" data-src="media/tile/trixy-desk.mp4" aria-label="All I had was a phone and a desk"></video><i class="tab len">0:25</i></a><figcaption><b>All I had was a phone and a desk</b> <span>Talking head</span></figcaption></figure></div>
+    <p class="more"><a href="archive/#trixy">More reels</a></p>
   </div>
 </section>
-
-<!-- ================= BRIDGE ================= -->
-<section class="bridge">
-  <div class="wrap bridge-inner">
-    <h2>Where the <span class="a">edit</span> meets the <span class="c">code</span></h2>
-    <p>Remotion videos are built in <b>React</b>. HTML emails and a giveaway wheel are <b>web development</b>. Because of my CS background, I can take on these tasks myself instead of passing them to someone else. I also use AI tools like Claude and Codex to speed up the repetitive parts of editing.</p>
+<section class="sec six " id="success-unlocked" data-tone="light" style="--bg:#0B0A0D;--fg:#F6F1F4">
+  <figure class="film lead-film" style="--r:9/16"><a class="pic" href="media/mason-maggio.mp4" data-film data-title="Mason Maggio: NASCAR’s next rookie of the year" data-by="Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-mason.webp" data-src="media/loop/lead-mason.mp4" aria-label="Mason Maggio: NASCAR’s next rookie of the year"></video><i class="tab len">0:40</i></a></figure>
+  <div class="rest">
+    <h2>Success Unlocked</h2>
+    <p class="lead">Short-form clips from full interview episodes: hook first, subtitled, key words in the brand’s colors. Guests include NASCAR driver Mason Maggio and NBA Hall of Famer Dominique Wilkins.</p>
+    <div class="shelf"><figure class="film first" style="--r:9/16"><a class="pic" href="media/mason-maggio.mp4" data-film data-title="Mason Maggio: NASCAR’s next rookie of the year" data-by="Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-mason.webp" data-src="media/loop/lead-mason-phone.mp4" aria-label="Mason Maggio: NASCAR’s next rookie of the year"></video><i class="tab len">0:40</i></a><figcaption><b>Mason Maggio</b> <span>NASCAR driver</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/dominique-house.mp4" data-film data-title="Becoming the man of the house at 12" data-by="Dominique Wilkins · Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/dominique-house.webp" data-src="media/tile/dominique-house.mp4" aria-label="Becoming the man of the house at 12"></video><i class="tab len">0:23</i></a><figcaption><b>Dominique Wilkins</b> <span>NBA Hall of Famer</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/andy-levine.mp4" data-film data-title="Andy Levine: Built on Belonging" data-by="Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/andy-levine.webp" data-src="media/tile/andy-levine.mp4" aria-label="Andy Levine: Built on Belonging"></video><i class="tab len">0:59</i></a><figcaption><b>Andy Levine</b> <span>Founder, Sixthman</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/adam-dorfman.mp4" data-film data-title="Time with your kids gets scheduled first" data-by="Adam Dorfman · Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/adam-dorfman.webp" data-src="media/tile/adam-dorfman.mp4" aria-label="Time with your kids gets scheduled first"></video><i class="tab len">0:26</i></a><figcaption><b>Adam Dorfman</b> <span>ShortBarrel Whiskey</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/motion/su-docuseries.mp4" data-film data-title="Success Unlocked docu-series explainer" data-by="Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/su-docuseries.webp" data-src="media/tile/su-docuseries.mp4" aria-label="Success Unlocked docu-series explainer"></video><i class="tab len">0:45</i></a><figcaption><b>Docu-series explainer</b> <span>UI animation</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/motion/door-is-open.mp4" data-film data-title="The Door Is Open" data-by="Success Unlocked" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/door-is-open.webp" data-src="media/tile/door-is-open.mp4" aria-label="The Door Is Open"></video><i class="tab len">0:30</i></a><figcaption><b>The Door Is Open</b> <span>2.5D launch film</span></figcaption></figure></div>
+    <p class="more"><a href="archive/#success-unlocked">More clips</a></p>
   </div>
 </section>
-
-<!-- ================= CODE ================= -->
-<section id="code">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="tag">Track B</div>
-        <h2>Computer science</h2>
-      </div>
-      <p>I have a BS in Computer Science and I'm a DOST-SEI scholar. I've built Android and Wear OS apps and React frontends, and my thesis project won 2nd place at the CSS Research Exhibit.</p>
-    </div>
-
-    <div class="edu-grid">
-      <div class="window">
-        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">education.md</span></div>
-        <div class="win-body">
-          <span class="when">Aug 2022 – Jul 2026</span>
-          <h3>BS Computer Science</h3>
-          <div class="badges"><span class="badge">Cum Laude</span><span class="badge">DOST-SEI Scholar</span><span class="badge">Dean's Lister</span></div>
-          <p>Received university academic discounts for scholastic excellence.</p>
-        </div>
-      </div>
-      <div class="window">
-        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">internship.md</span></div>
-        <div class="win-body">
-          <span class="when">Mar – May 2026 · 500 hours</span>
-          <h3>Software Developer, DOST Project LODI</h3>
-          <ul>
-            <li>Built responsive interfaces with React 19, Tailwind CSS and Vite.</li>
-            <li>Turned OpenProject user stories, acceptance criteria and Figma mockups into working features during Agile sprints.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub"><h3>Projects</h3><a class="note" href="https://github.com/nehemiahgarcia" target="_blank" rel="noopener">github.com/nehemiahgarcia ↗</a></div>
-    <div class="projects">
-      <article class="proj feature">
-        <div style="display:grid;gap:12px">
-          <span class="award">★ 2nd Place · Best Thesis, CSS Research Exhibit 2025</span>
-          <h3>Abang PH</h3>
-          <span class="role">Real-time e-jeepney tracking · Programmer</span>
-          <p>An app that shows where e-jeepneys are right now. GPS readings are passed through a Kalman filter to smooth out the noise, so the jeep on the map stays on the road.</p>
-          <div class="stack"><span>Kotlin</span><span>Firebase</span><span>Google Maps API</span><span>Kalman Filter</span></div>
-        </div>
-        <div class="kalman"><span class="cm">// raw GPS jumps around; the filter keeps the jeep on the road</span>
-<span class="kw">val</span> gain = p / (p + r)
-x = x + gain * (<span class="fn">measured</span>() - x)
-p = (<span class="kw">1</span> - gain) * p + q</div>
-      </article>
-      <article class="proj">
-        <div class="top"><h3>FatiMAX</h3><span class="role">Programmer</span></div>
-        <p>A personalized 2D arcade game prototype designed for round smartwatch screens.</p>
-        <div class="stack"><span>Wear OS</span><span>Kotlin</span></div>
-      </article>
-      <article class="proj">
-        <div class="top"><h3>Computational Physics App</h3><span class="role">Programmer</span></div>
-        <p>An Android app that automates fluid mechanics and thermodynamics calculations.</p>
-        <div class="stack"><span>Android</span></div>
-      </article>
-      <article class="proj">
-        <div class="top"><h3>Gizmoverse</h3><span class="role">Frontend Developer</span></div>
-        <p>A tech blog platform with a responsive UI that makes complex tech topics easier to read.</p>
-        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      </article>
-      <article class="proj">
-        <div class="top"><h3>Glam Day Giveaway Wheel</h3><span class="role">Client work</span></div>
-        <p>A spinning wheel website for picking giveaway winners live. A web build that came out of my video role.</p>
-        <div class="stack"><span>Web</span></div>
-      </article>
-    </div>
-
-    <div class="sub"><h3>Stack</h3><span class="note">stack.ts</span></div>
-    <div class="code-block">
-<pre><span class="ln"><span class="t-kw">export const</span> stack = {</span><span class="ln">  <span class="t-key">mobile</span>:    [<span class="t-str">"Kotlin"</span>, <span class="t-str">"Jetpack Compose"</span>, <span class="t-str">"React Native"</span>, <span class="t-str">"Wear OS"</span>, <span class="t-str">"Swift"</span>, <span class="t-str">"SwiftUI"</span>, <span class="t-str">"Firebase"</span>, <span class="t-str">"Retrofit"</span>],</span><span class="ln">  <span class="t-key">web</span>:       [<span class="t-str">"React"</span>, <span class="t-str">"Tailwind CSS"</span>, <span class="t-str">"Vite"</span>, <span class="t-str">"Node.js"</span>, <span class="t-str">"Express"</span>, <span class="t-str">"HTML/CSS"</span>],</span><span class="ln">  <span class="t-key">languages</span>: [<span class="t-str">"TypeScript"</span>, <span class="t-str">"JavaScript"</span>, <span class="t-str">"Java"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"C"</span>],</span><span class="ln">  <span class="t-key">data</span>:      [<span class="t-str">"PostgreSQL"</span>, <span class="t-str">"Memcached"</span>, <span class="t-str">"Google Maps API"</span>],</span><span class="ln">  <span class="t-key">tools</span>:     [<span class="t-str">"Git"</span>, <span class="t-str">"Android Studio"</span>, <span class="t-str">"VS Code"</span>, <span class="t-str">"Figma"</span>],</span><span class="ln">  <span class="t-key">motion</span>:    [<span class="t-str">"DaVinci Resolve"</span>, <span class="t-str">"CapCut"</span>, <span class="t-str">"Camtasia"</span>, <span class="t-str">"Remotion"</span>], <span class="t-cm">// where Track A and Track B overlap</span></span><span class="ln">};</span></pre>
-    </div>
-
-    <div class="sub"><h3>Certifications &amp; awards</h3></div>
-    <ul class="certs">
-      <li class="win"><b>2nd Place, Thesis Category (CSS Research Exhibit)</b><span>2025</span></li>
-      <li class="win"><b>1st Place, Division Robotics Fair</b><span>Award</span></li>
-      <li>Modern Android Development<span>Google</span></li>
-      <li>Android Jetpack Compose Bootcamp<span>Udemy</span></li>
-      <li>PCAP: Python Essentials &amp; OS Basics<span>Cisco NetAcad</span></li>
-      <li>Fundamentals of Programming in C<span>CodeChum</span></li>
+<section class="sec six " id="escuela" data-tone="light" style="--bg:#0C3B38;--fg:#EAF6F2">
+  <figure class="film lead-film" style="--r:9/16"><a class="pic" href="media/film/people/la-loba.mp4" data-film data-title="No tienes que ser experto para usar la IA" data-by="La Loba · La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-loba.webp" data-src="media/loop/lead-loba.mp4" aria-label="No tienes que ser experto para usar la IA"></video><i class="tab len">0:50</i></a></figure>
+  <div class="rest">
+    <h2>La Escuela Nueva</h2>
+    <p class="lead">Spanish-language TikTok on branding, pricing and running a business. Cut, captioned and titled in Spanish.</p>
+    <div class="shelf"><figure class="film first" style="--r:9/16"><a class="pic" href="media/film/people/la-loba.mp4" data-film data-title="No tienes que ser experto para usar la IA" data-by="La Loba · La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-loba.webp" data-src="media/loop/lead-loba-phone.mp4" aria-label="No tienes que ser experto para usar la IA"></video><i class="tab len">0:50</i></a><figcaption><b>La Loba</b> <span>AI for beginners</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/yaritza.mp4" data-film data-title="Estar ocupado no es lo mismo que ser rentable" data-by="Yaritza · La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/yaritza.webp" data-src="media/tile/yaritza.mp4" aria-label="Estar ocupado no es lo mismo que ser rentable"></video><i class="tab len">0:50</i></a><figcaption><b>Yaritza</b> <span>Busy vs. profitable</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/arvin-saenz.mp4" data-film data-title="Si todo depende de ti, el techo eres tú" data-by="Arvin Sáenz · La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/arvin-saenz.webp" data-src="media/tile/arvin-saenz.mp4" aria-label="Si todo depende de ti, el techo eres tú"></video><i class="tab len">0:28</i></a><figcaption><b>Arvin Sáenz</b> <span>Attorney</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/loba-ganas.mp4" data-film data-title="Tus ganas de trabajar siempre fueron suficiente" data-by="La Loba · La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/loba-ganas.webp" data-src="media/tile/loba-ganas.mp4" aria-label="Tus ganas de trabajar siempre fueron suficiente"></video><i class="tab len">0:48</i></a><figcaption><b>La Loba</b> <span>Starting out</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/people/yaritza-precio.mp4" data-film data-title="Qué hacer cuando dicen que tu precio es alto" data-by="Yaritza · La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/yaritza-precio.webp" data-src="media/tile/yaritza-precio.mp4" aria-label="Qué hacer cuando dicen que tu precio es alto"></video><i class="tab len">0:46</i></a><figcaption><b>Yaritza</b> <span>Defending your price</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/motion/escuela-explainer.mp4" data-film data-title="La Escuela Nueva explainer" data-by="La Escuela Nueva" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/escuela-explainer.webp" data-src="media/tile/escuela-explainer.mp4" aria-label="La Escuela Nueva explainer"></video><i class="tab len">1:02</i></a><figcaption><b>Platform explainer</b> <span>Character animation</span></figcaption></figure></div>
+    <p class="more"><a href="archive/#escuela">More clips</a></p>
+  </div>
+</section>
+<section class="sec experts" id="brandly" data-tone="dark" style="--bg:#DFE0E5;--fg:#16181C">
+  <header class="split">
+    <h2>The Brandly &amp;&nbsp;Co.</h2>
+    <div><p class="lead">41 founder and expert videos for a social media and branding agency, in psychiatry, pharma AI, real estate and tech, with motion graphics timed to each line.</p><p class="more"><a href="work/brandly/">View project</a></p></div>
+  </header>
+  <ul><li><a aria-label="Watch Dr. Mike Hoaglin" class="pic" href="media/film/brandly/hoaglin-neurons.mp4" data-film data-title="How Ketamine Works" data-by="Dr. Mike Hoaglin" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/tile/brandly-hoaglin.webp" data-src="media/tile/brandly-hoaglin.mp4" aria-label="Dr. Mike Hoaglin, Interventional psychiatrist"></video></a><p><b>Dr. Mike Hoaglin</b> Interventional psychiatrist</p></li><li><a aria-label="Watch Reza Farahani" class="pic" href="media/film/brandly/reza-ai-models.mp4" data-film data-title="Improving AI Models" data-by="Reza Farahani, Katalyze" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/tile/brandly-reza.webp" data-src="media/tile/brandly-reza.mp4" aria-label="Reza Farahani, Co-founder and CEO, Katalyze"></video></a><p><b>Reza Farahani</b> Co-founder and CEO, Katalyze</p></li><li><a aria-label="Watch Dave Chesnosky" class="pic" href="media/film/brandly/dave-open-houses.mp4" data-film data-title="Why I Stopped Doing Open Houses" data-by="Dave Chesnosky, Rentals Inc." data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/tile/brandly-dave.webp" data-src="media/tile/brandly-dave.mp4" aria-label="Dave Chesnosky, Founder and broker, Rentals Inc."></video></a><p><b>Dave Chesnosky</b> Founder and broker, Rentals Inc.</p></li><li><a aria-label="Watch Bodhi Koin" class="pic" href="media/film/brandly/bodhi-ai-stages.mp4" data-film data-title="Stages of AI" data-by="Bodhi Koin" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/tile/brandly-bodhi.webp" data-src="media/tile/brandly-bodhi.mp4" aria-label="Bodhi Koin, Product manager and founder"></video></a><p><b>Bodhi Koin</b> Product manager and founder</p></li><li><a aria-label="Watch Mike Ghirardo" class="pic" href="media/film/brandly/ghirardo-rental.mp4" data-film data-title="Do You Need Another Rental?" data-by="Mike Ghirardo, 1031 Investment Strategies" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/tile/brandly-ghirardo.webp" data-src="media/tile/brandly-ghirardo.mp4" aria-label="Mike Ghirardo, President, 1031 Investment Strategies"></video></a><p><b>Mike Ghirardo</b> President, 1031 Investment Strategies</p></li></ul>
+</section>
+<section class="sec six " id="jung" data-tone="light" style="--bg:#14110D;--fg:#F6EBDD">
+  <figure class="film lead-film" style="--r:9/16"><a class="pic" href="media/junglabs/vox-bad-day.mp4" data-film data-title="The Daily Ledger" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/nick.webp" data-src="media/loop/nick.mp4" aria-label="The Daily Ledger"></video><i class="tab len">1:25</i></a></figure>
+  <div class="rest">
+    <h2>Jung Labs</h2>
+    <p class="lead">Reels and paid ad creatives for Nick Dahlberg, an <span class="nb">e-commerce</span> mentor with 58K+ followers. Every ad gets its own concept and signature graphic, built to his brand book.</p>
+    <div class="shelf"><figure class="film first" style="--r:9/16"><a class="pic" href="media/junglabs/vox-bad-day.mp4" data-film data-title="The Daily Ledger" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/nick.webp" data-src="media/loop/nick-phone.mp4" aria-label="The Daily Ledger"></video><i class="tab len">1:25</i></a><figcaption><b>Nick Dahlberg</b> <span>Newspaper-collage ad</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/junglabs/collage.mp4" data-film data-title="$1,000 a day" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/jl-collage.webp" data-src="media/tile/jl-collage.mp4" aria-label="$1,000 a day"></video><i class="tab len">2:15</i></a><figcaption><b>$1,000 a day</b> <span>Paper-cut collage ad</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/junglabs/research-board.mp4" data-film data-title="Research the pain" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/jl-research-board.webp" data-src="media/tile/jl-research-board.mp4" aria-label="Research the pain"></video><i class="tab len">2:31</i></a><figcaption><b>Research the pain</b> <span>Sticky-note research board</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/junglabs/dm-thread.mp4" data-film data-title="“Is this legit?”" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/jl-dm-thread.webp" data-src="media/tile/jl-dm-thread.mp4" aria-label="“Is this legit?”"></video><i class="tab len">0:52</i></a><figcaption><b>“Is this legit?”</b> <span>Student-proof DM thread</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/junglabs/brand-ad.mp4" data-film data-title="More free time than a 9–5" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/jl-brand-ad.webp" data-src="media/tile/jl-brand-ad.mp4" aria-label="More free time than a 9–5"></video><i class="tab len">2:09</i></a><figcaption><b>More free time than a 9–5</b> <span>Brand ad · data graphics</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/junglabs/vox-ledger.mp4" data-film data-title="What most beginners miss" data-by="Nick Dahlberg, Jung Labs" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/jl-vox-ledger.webp" data-src="media/tile/jl-vox-ledger.mp4" aria-label="What most beginners miss"></video><i class="tab len">2:34</i></a><figcaption><b>What most beginners miss</b> <span>Vox-style explainer ad</span></figcaption></figure></div>
+    <p class="more"><a href="work/jung-labs/">View project</a></p>
+  </div>
+</section>
+<section class="sec chart" id="results" data-tone="dark" style="--bg:#fff;--fg:#0c0c0c">
+  <div class="told">
+    <h2>29 videos, <br>21 million views</h2>
+    <dl class="facts">
+      <div class="own"><dt>8.1M</dt><dd><b>aNEMation</b> One 12-second short from my original animated series</dd></div>
+      <div class="cat"><dt>1.3M</dt><dd><b>Canine Science</b> One animated ad</dd></div>
+      <div><dt>11.9M</dt><dd><b>The Vlog Bites</b> 27 clips on my independent clipping account. First 60 days: 7.2M post views, 238.8K likes, 13.6K shares.</dd></div>
+    </dl>
+  </div>
+  <div class="eye"><div class="letters">
+      <div class="r1"><a class="own" href="https://www.facebook.com/reel/1041841692299258/" target="_blank" rel="noopener" aria-label="8.1M views: Si Mark, Tahimik Lang, on aNEMation">8.1M</a></div>
+      <div class="r2"><a href="https://www.tiktok.com/@thevlogbites/video/7660822244444228872" target="_blank" rel="noopener" aria-label="2.6M views: Mom finds out her daughter kissed a guy, on The Vlog Bites">2.6M</a><a class="cat" href="https://www.tiktok.com/@caninescience/video/7719437553501277461" target="_blank" rel="noopener" aria-label="1.3M views: The Boss of the House, for Canine Science">1.3M</a></div>
+      <div class="r3"><a href="https://www.tiktok.com/@thevlogbites/video/7667539117760204040" target="_blank" rel="noopener" aria-label="1M views: Jay R on ASAP favoritism, on The Vlog Bites">1M</a><a href="https://www.tiktok.com/@thevlogbites/video/7667645117691415816" target="_blank" rel="noopener" aria-label="966K views: 5 kids, 2 wives, and a secret, on The Vlog Bites">966K</a><a href="https://www.tiktok.com/@thevlogbites/video/7671673215957175570" target="_blank" rel="noopener" aria-label="946K views: Don’t suppress, express, on The Vlog Bites">946K</a></div>
+      <div class="r4"><a href="https://www.tiktok.com/@thevlogbites/video/7659457018901712135" target="_blank" rel="noopener" aria-label="660K views: Alex and Toni Gonzaga, on The Vlog Bites">660K</a><a href="https://www.tiktok.com/@thevlogbites/video/7661531579407404295" target="_blank" rel="noopener" aria-label="578K views: Jam Magno, Rosmar and Rendon Labador, on The Vlog Bites">578K</a><a href="https://www.tiktok.com/@thevlogbites/video/7660822281777646855" target="_blank" rel="noopener" aria-label="576K views: The Laudes, another cut, on The Vlog Bites">576K</a><a href="https://www.tiktok.com/@thevlogbites/video/7671584486336761096" target="_blank" rel="noopener" aria-label="487K views: What almost sent Loisa home from PBB, on The Vlog Bites">487K</a></div>
+      <div class="r5"><a href="https://www.tiktok.com/@thevlogbites/video/7660925633890946312" target="_blank" rel="noopener" aria-label="450K views: Anjo Yllana and Ogie Diaz, on The Vlog Bites">450K</a><a href="https://www.tiktok.com/@thevlogbites/video/7664796552904461586" target="_blank" rel="noopener" aria-label="422K views: Del Monte × Vice Ganda, on The Vlog Bites">422K</a><a href="https://www.tiktok.com/@thevlogbites/video/7704049338720308498" target="_blank" rel="noopener" aria-label="390K views: What if the PBB house caught fire?, on The Vlog Bites">390K</a><a href="https://www.tiktok.com/@thevlogbites/video/7667541047836232967" target="_blank" rel="noopener" aria-label="322K views: Who are the favorites?, on The Vlog Bites">322K</a><a href="https://www.tiktok.com/@thevlogbites/video/7667085914593561863" target="_blank" rel="noopener" aria-label="277K views: The seat next to Chris, on The Vlog Bites">277K</a></div>
+      <div class="r6"><a href="https://www.tiktok.com/@thevlogbites/video/7666511831527116050" target="_blank" rel="noopener" aria-label="267K views: That slap, on The Vlog Bites">267K</a><a href="https://www.tiktok.com/@thevlogbites/video/7661531993368218898" target="_blank" rel="noopener" aria-label="231K views: Jam Magno, Rosmar and Rendon Labador, second cut, on The Vlog Bites">231K</a><a href="https://www.tiktok.com/@thevlogbites/video/7661700730700434696" target="_blank" rel="noopener" aria-label="224K views: Esnyr and Mimiyuuuh, on The Vlog Bites">224K</a><a href="https://www.tiktok.com/@thevlogbites/video/7659460239309163783" target="_blank" rel="noopener" aria-label="215K views: Ivana Alawi, Cong and Viy, on The Vlog Bites">215K</a><a href="https://www.tiktok.com/@thevlogbites/video/7666697417856716050" target="_blank" rel="noopener" aria-label="178K views: Why Toni Rose left Eat Bulaga, on The Vlog Bites">178K</a><a href="https://www.tiktok.com/@thevlogbites/video/7660940919381806343" target="_blank" rel="noopener" aria-label="152K views: Karen Davila with Angelica Panganiban, on The Vlog Bites">152K</a><a href="https://www.tiktok.com/@thevlogbites/video/7706055092402703634" target="_blank" rel="noopener" aria-label="148K views: Why you should save Nathan, on The Vlog Bites">148K</a></div>
+      <div class="r7"><a href="https://www.tiktok.com/@thevlogbites/video/7660940437628357896" target="_blank" rel="noopener" aria-label="135K views: Karen Davila with Angelica Panganiban, second cut, on The Vlog Bites">135K</a><a href="https://www.tiktok.com/@thevlogbites/video/7668026477761383687" target="_blank" rel="noopener" aria-label="126K views: “I thought I was just setting down plates”, on The Vlog Bites">126K</a><a href="https://www.tiktok.com/@thevlogbites/video/7705887258947243282" target="_blank" rel="noopener" aria-label="123K views: Why you should save Ethan, on The Vlog Bites">123K</a><a href="https://www.tiktok.com/@thevlogbites/video/7706113671683968264" target="_blank" rel="noopener" aria-label="119K views: Why you should save Nicole, on The Vlog Bites">119K</a><a href="https://www.tiktok.com/@thevlogbites/video/7660822121005845768" target="_blank" rel="noopener" aria-label="117K views: The Laudes, a third cut, on The Vlog Bites">117K</a><a href="https://www.tiktok.com/@thevlogbites/video/7672058399818861831" target="_blank" rel="noopener" aria-label="113K views: Anger, the first sign of depression, on The Vlog Bites">113K</a><a href="https://www.tiktok.com/@thevlogbites/video/7706076409445256466" target="_blank" rel="noopener" aria-label="102K views: Why you should save Primo, on The Vlog Bites">102K</a></div>
+  </div></div>
+</section>
+<section class="sec six perched" id="canine" data-tone="dark" style="--bg:#D3E3F8;--fg:#0A2350">
+  <figure class="film lead-film" style="--r:9/16"><a class="pic" href="media/film/canine/good-bacteria.mp4" data-film data-title="Good Bacteria" data-by="Dr. Aubrey Garcia, veterinarian" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-vets.webp" data-src="media/loop/lead-vets.mp4" aria-label="Good Bacteria"></video><i class="tab len">0:45</i></a></figure>
+  <div class="rest">
+    <h2>Canine Science</h2>
+    <p class="lead">Vet explainers, animated ads and product demos for a pet supplement brand. 95 cuts, including alternate hooks.</p>
+    <div class="shelf"><figure class="film first" style="--r:9/16"><a class="pic" href="media/film/canine/good-bacteria.mp4" data-film data-title="Good Bacteria" data-by="Dr. Aubrey Garcia, veterinarian" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-vets.webp" data-src="media/loop/lead-vets-phone.mp4" aria-label="Good Bacteria"></video><i class="tab len">0:45</i></a><figcaption><b>Dr. Aubrey Garcia</b> <span>Veterinarian</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/canine/new-pet.mp4" data-film data-title="New Pet Tips" data-by="Doc Merl, veterinarian" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/canine-new-pet.webp" data-src="media/tile/canine-new-pet.mp4" aria-label="New Pet Tips"></video><i class="tab len">1:52</i></a><figcaption><b>New Pet Tips</b> <span>Vet Q&amp;A with Doc Merl</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/canine/natural-calm.mp4" data-film data-title="Natural Calm" data-by="Dr. Aubrey Garcia, veterinarian" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/canine-natural-calm.webp" data-src="media/tile/canine-natural-calm.mp4" aria-label="Natural Calm"></video><i class="tab len">0:46</i></a><figcaption><b>Natural Calm</b> <span>Vet-led product ad</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/canine/doc-merl.mp4" data-film data-title="Doc Merl on Probiotics" data-by="Doc Merl, veterinarian" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/canine-doc-merl.webp" data-src="media/tile/canine-doc-merl.mp4" aria-label="Doc Merl on Probiotics"></video><i class="tab len">0:56</i></a><figcaption><b>Doc Merl on Probiotics</b> <span>Meta ad</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/canine/yellow-umbrella.mp4" data-film data-title="The Yellow Umbrella" data-by="Canine Science" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/canine-yellow-umbrella.webp" data-src="media/tile/canine-yellow-umbrella.mp4" aria-label="The Yellow Umbrella"></video><i class="tab len">1:00</i></a><figcaption><b>The Yellow Umbrella</b> <span>Animated story ad</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/canine/boss.mp4" data-film data-title="The Boss of the House" data-by="Feline Science, by Canine Science" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/canine-boss.webp" data-src="media/tile/canine-boss.mp4" aria-label="The Boss of the House"></video><i class="tab len">1:00</i></a><figcaption><b>The Boss of the House</b> <span>1.3M views on TikTok</span></figcaption></figure></div>
+    <p class="more"><a href="work/canine-science/">View project</a></p>
+    <a tabindex="-1" aria-hidden="true" class="seat" href="media/film/canine/boss.mp4" data-film data-title="The Boss of the House" data-by="Feline Science, by Canine Science" data-r="9/16"><span class="mimi" aria-hidden="true">
+      <svg class="tail" viewBox="0 40 1210 1024"><path d="M880 905C897 901 916 898 930 893C944 888 954 884 965 877C976 870 985 862 993 853C1001 844 1007 834 1012 823C1017 812 1020 799 1023 785C1026 771 1027 754 1028 740C1028 726 1028 713 1027 700C1026 687 1025 672 1024 660C1024 648 1022 636 1022 625C1023 614 1023 603 1026 592C1029 581 1032 570 1038 560C1044 550 1051 540 1060 533C1069 526 1079 521 1090 517C1101 513 1113 512 1125 511C1137 510 1149 510 1160 511C1171 512 1182 515 1190 520C1198 525 1204 535 1208 542C1212 549 1211 556 1211 563C1211 570 1210 578 1206 585C1202 592 1196 600 1188 605C1180 610 1168 612 1160 614C1152 616 1147 614 1140 614L1124 615C1124 623 1124 632 1124 640C1125 648 1126 650 1126 660C1127 670 1128 687 1129 700C1130 713 1130 727 1130 740C1129 753 1128 767 1127 780C1126 793 1124 806 1120 820C1117 834 1112 849 1107 862C1102 875 1095 888 1088 900C1080 912 1070 922 1060 932C1050 942 1038 952 1026 960C1014 968 1000 975 985 981C970 987 952 992 935 995C918 998 898 999 880 1001Z"/></svg>
+      <img src="media/boss/body.webp" width="1210" height="1024" loading="lazy" decoding="async" alt="">
+      <span class="bob"><span class="nod"><img src="media/boss/head.webp" width="1210" height="1024" loading="lazy" decoding="async" alt="">
+        <svg viewBox="0 40 1210 1024"><clipPath id="iris"><ellipse cx="455.3" cy="424.5" rx="68" ry="74"/><ellipse cx="727.3" cy="422.5" rx="68" ry="74"/></clipPath>
+          <g class="eyes"><g class="ring"><ellipse cx="455.3" cy="424.5" rx="71.3" ry="77"/><ellipse cx="727.3" cy="422.5" rx="71.3" ry="77"/></g><g clip-path="url(#iris)"><g class="look"><ellipse cx="445.5" cy="424.5" rx="39" ry="67.5"/><ellipse cx="717.5" cy="422.5" rx="39" ry="67.5"/><g fill="#fff"><ellipse cx="429.1" cy="386.3" rx="16" ry="19.6"/><circle cx="465" cy="441" r="6.4"/><ellipse cx="701.2" cy="384" rx="16" ry="19.6"/><circle cx="737.2" cy="438.8" r="6.4"/></g></g></g></g>
+          <g class="mew"><ellipse cx="593" cy="580" rx="34.5" ry="49"/><path d="M524 563C534 573 544 577 553 577C574 577 586 556 593 538C601 556 613 577 634 577C644 577 655 572 664 562"/></g>
+        </svg></span></span>
+    </span></a>
+  </div>
+</section>
+<section class="sec covers" id="homey" data-tone="dark" style="--bg:#ECE4D8;--fg:#2B2015">
+  <header>
+    <h2>Homey PH</h2>
+    <p class="lead">More than 120 short-form product videos for a bedding and home-scent brand. These three open like magazine covers, with the headline behind the presenter.</p>
+  </header>
+  <div class="row"><figure class="film " style="--r:9/16"><a class="pic" href="media/film/homey/2027.mp4" data-film data-title="Lucky bedroom makeover" data-by="Homey PH" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/homey-2027.webp" data-src="media/loop/homey-2027.mp4" aria-label="Lucky bedroom makeover"></video><i class="tab len">0:57</i></a><figcaption><b>Lucky bedroom makeover</b> <span>Bedsheets</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/homey/payday.mp4" data-film data-title="Payday sleep kit" data-by="Homey PH" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/homey-payday.webp" data-src="media/loop/homey-payday.mp4" aria-label="Payday sleep kit"></video><i class="tab len">0:41</i></a><figcaption><b>Payday sleep kit</b> <span>Bundle offer</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/homey/scents.mp4" data-film data-title="Sold out in December" data-by="Homey PH" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/homey-scents.webp" data-src="media/loop/homey-scents.mp4" aria-label="Sold out in December"></video><i class="tab len">0:43</i></a><figcaption><b>Sold out in December</b> <span>Home scents</span></figcaption></figure></div>
+</section>
+<section class="sec six " id="kiri" data-tone="light" style="--bg:#6E1220;--fg:#FDEFE0">
+  <figure class="film lead-film" style="--r:9/16"><a class="pic" href="media/film/kiri/popcorn-trophy.mp4" data-film data-title="Every Fan Deserves a Trophy" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-kiri.webp" data-src="media/loop/lead-kiri.mp4" aria-label="Every Fan Deserves a Trophy"></video><i class="tab len">0:17</i></a></figure>
+  <div class="rest">
+    <h2>Kiri &amp; Sons</h2>
+    <p class="lead">AI-generated product ads and UGC for a New York gift company: vertical for Meta, landscape for Amazon. More than 180 ads, from concept and footage to captions and sound.</p>
+    <div class="shelf"><figure class="film first" style="--r:9/16"><a class="pic" href="media/film/kiri/popcorn-trophy.mp4" data-film data-title="Every Fan Deserves a Trophy" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="720" height="1280" poster="media/loop/lead-kiri.webp" data-src="media/loop/lead-kiri-phone.mp4" aria-label="Every Fan Deserves a Trophy"></video><i class="tab len">0:17</i></a><figcaption><b>Soccer Popcorn Trophy</b> <span>Product focus</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/kiri/olive-oil.mp4" data-film data-title="We Need More Bread" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/kiri-olive-oil.webp" data-src="media/tile/kiri-olive-oil.mp4" aria-label="We Need More Bread"></video><i class="tab len">0:17</i></a><figcaption><b>Olive Oil Gift Set</b> <span>AI UGC</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/kiri/marshmallow-pops.mp4" data-film data-title="No Spoon Needed" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/kiri-marshmallow.webp" data-src="media/tile/kiri-marshmallow.mp4" aria-label="No Spoon Needed"></video><i class="tab len">0:16</i></a><figcaption><b>Marshmallow Drink Pops</b> <span>Feature focus</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/kiri/smokehouse-bbq.mp4" data-film data-title="Skip the Grill Tools" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/kiri-bbq.webp" data-src="media/tile/kiri-bbq.mp4" aria-label="Skip the Grill Tools"></video><i class="tab len">0:16</i></a><figcaption><b>Smokehouse BBQ Set</b> <span>Product focus</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/kiri/gingerbread.mp4" data-film data-title="He Went for Comedy" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/kiri-gingerbread.webp" data-src="media/tile/kiri-gingerbread.mp4" aria-label="He Went for Comedy"></video><i class="tab len">0:16</i></a><figcaption><b>Gingerbread Man Kit</b> <span>AI UGC</span></figcaption></figure><figure class="film " style="--r:9/16"><a class="pic" href="media/film/kiri/world-teas.mp4" data-film data-title="Six Countries in One Box" data-by="Kiri &amp; Sons" data-r="9/16"><video class="loop " muted playsinline loop preload="none" width="540" height="960" poster="media/poster/kiri-teas.webp" data-src="media/tile/kiri-teas.mp4" aria-label="Six Countries in One Box"></video><i class="tab len">0:15</i></a><figcaption><b>Teas of the World</b> <span>Feature focus</span></figcaption></figure></div>
+    
+  </div>
+  <div class="wides"><figure class="film " style="--r:16/9"><a class="pic" href="media/film/kiri/christmas-tree-glasses.mp4" data-film data-title="Christmas Tree Glasses" data-by="Kiri &amp; Sons" data-r="16/9"><video class="loop " muted playsinline loop preload="none" width="800" height="450" poster="media/poster/kiri-christmas-glasses.webp" data-src="media/tile/kiri-christmas-glasses.mp4" aria-label="Christmas Tree Glasses"></video><i class="tab len">0:15</i></a><figcaption><b>Christmas Tree Glasses</b> </figcaption></figure><figure class="film " style="--r:16/9"><a class="pic" href="media/film/kiri/venus-glasses.mp4" data-film data-title="Venus Glasses" data-by="Kiri &amp; Sons" data-r="16/9"><video class="loop " muted playsinline loop preload="none" width="800" height="450" poster="media/poster/kiri-venus.webp" data-src="media/tile/kiri-venus.mp4" aria-label="Venus Glasses"></video><i class="tab len">0:15</i></a><figcaption><b>Venus Glasses</b> </figcaption></figure><figure class="film " style="--r:16/9"><a class="pic" href="media/film/kiri/tequila-set.mp4" data-film data-title="Tequila Serving Set" data-by="Kiri &amp; Sons" data-r="16/9"><video class="loop " muted playsinline loop preload="none" width="800" height="450" poster="media/poster/kiri-tequila.webp" data-src="media/tile/kiri-tequila.mp4" aria-label="Tequila Serving Set"></video><i class="tab len">0:15</i></a><figcaption><b>Tequila Serving Set</b> </figcaption></figure><figure class="film " style="--r:16/9"><a class="pic" href="media/film/kiri/gold-easel.mp4" data-film data-title="Gold Tabletop Easel" data-by="Kiri &amp; Sons" data-r="16/9"><video class="loop " muted playsinline loop preload="none" width="800" height="450" poster="media/poster/kiri-easel.webp" data-src="media/tile/kiri-easel.mp4" aria-label="Gold Tabletop Easel"></video><i class="tab len">0:15</i></a><figcaption><b>Gold Tabletop Easel</b> </figcaption></figure></div>
+</section>
+<section class="sec doors" id="projects" data-tone="light" style="--bg:#191A1D;--fg:#F6F3EC">
+  <h2>More projects</h2>
+  <a class="door" href="work/tennis/" style="--bg:#2C4A35"><video class="loop " muted playsinline loop preload="none" width="1920" height="1010" poster="media/loop/court-wide.webp" data-src="media/loop/court-wide.mp4" aria-label="Four matches on hard court, clay and grass, lined up so the court never moves"></video><span><b>Tennis documentaries</b> Full edits for Haren Alpay: structure, pacing, motion graphics and sound mix</span></a>
+  <a class="door" href="work/anemation/" style="--bg:#1B0D2A"><video class="loop " muted playsinline loop preload="none" width="1070" height="1370" poster="media/loop/hall-phone.webp" data-src="media/loop/hall-phone.mp4" aria-label="A cartoon man in a wine robe walks down a chamber past rows of staring faces"></video><span><b>aNEMation</b> My own animated series, turning Filipino news and pop culture into satire</span></a>
+  <a class="door" href="archive/#motion" style="--bg:#0B0B0C"><video class="loop " muted playsinline loop preload="none" width="1200" height="900" poster="media/loop/motion.webp" data-src="media/loop/motion.mp4" aria-label="The words Watch, Learn, Connect and Grow over tilting cards, from a launch film"></video><span><b>Motion graphics</b> Built in code with Remotion (React), for Success Unlocked and La Escuela Nueva</span></a>
+</section>
+<section class="sec made" id="process" data-tone="dark" style="--bg:#ECE7DB;--fg:#16130D">
+  <h2 class="in">How a clip gets made</h2>
+  <ol><li><h3>Watch it all</h3><p>I go through the full podcast, webinar or interview myself.</p></li><li><h3>Find the hook</h3><p>I pull moments that make sense on their own and put the strongest line in the first few seconds.</p></li><li><h3>Trim for retention</h3><p>I cut dead air and tangents, and tighten the pacing.</p></li><li><h3>Caption &amp; polish</h3><p>I add captions, hook titles, graphics, color and sound, in English or Spanish.</p></li><li><h3>Format &amp; revise</h3><p>I export per platform, then apply the team’s feedback to the next batch of clips.</p></li></ol>
+</section>
+<section class="sec cv" id="experience" data-tone="dark" style="--bg:#D3CFDF;--fg:#15131C">
+  <div class="face"><img src="media/nehemiah.jpg" width="720" height="900" loading="lazy" alt="Nehemiah Garcia"></div>
+  <div class="jobs">
+    <h2>Experience</h2>
+    <div><h3>Clients</h3><ul><li><a href="work/brandly/"><b>The Brandly &amp; Co.</b> <span>Motion graphics and editing, 41 founder and expert videos</span></a></li><li><a href="archive/#success-unlocked"><b>Success Unlocked</b> <span>Short-form clips from full interview episodes, trailers and motion graphics</span></a></li><li><a href="archive/#trixy"><b>Trixy Castro</b> <span>Talking-head reels, English + Español</span></a></li><li><a href="archive/#escuela"><b>La Escuela Nueva</b> <span>Spanish-language TikTok and explainer</span></a></li><li><a href="work/jung-labs/"><b>Jung Labs · Nick Dahlberg</b> <span>Reels and paid ad creatives</span></a></li><li><a href="work/canine-science/"><b>Canine Science</b> <span>Vet explainers, animated ads and product demos</span></a></li><li><a href="#homey"><b>Homey PH</b> <span>Short-form product videos</span></a></li><li><a href="#kiri"><b>Kiri &amp; Sons</b> <span>AI-generated ads for Meta and Amazon</span></a></li><li><a href="work/tennis/"><b>Haren Alpay</b> <span>Full-length tennis documentaries</span></a></li><li><a href="https://www.tiktok.com/@thevlogbites/video/7664796552904461586" target="_blank" rel="noopener"><b>Del Monte × Vice Ganda</b> <span>Paid clipping campaign via Whop</span></a></li><li><a href="https://www.tiktok.com/@thevlogbites/video/7672738782604512530" target="_blank" rel="noopener"><b>Stell Ajero × Sienna Spiro</b> <span>Artist campaign</span></a></li></ul></div>
+    <div><h3>Film festivals</h3><ul><li><p><b>6th Navotas Film Festival</b> <span>Main Editor. Nominee, Best Editing</span></p></li><li><p><b>POPCOM-NCR Documentary Festival</b> <span>Main Editor</span></p></li></ul></div>
+    <div><h3>Computer science</h3><ul><li><a href="archive/#code"><b>DOST Project LODI</b> <span>Software Developer. Mar – May 2026, 500 hours</span></a></li><li><a href="archive/#code"><b>BS Computer Science</b> <span>Cum Laude, DOST-SEI Scholar, Dean’s Lister. Aug 2022 – Jul 2026</span></a></li></ul></div>
+    <div class="craft"><h3>Where the edit meets the code</h3><p>Remotion videos are built in React. HTML emails and a giveaway wheel are web development. My CS background lets me handle both. I also use AI tools like Claude and Codex to speed up the repetitive parts of editing.</p><p>DaVinci Resolve, CapCut, Camtasia, Remotion, Claude, Codex</p></div>
+  </div>
+</section>
+</main>
+<footer class="sec end" id="contact" data-tone="amber" style="--bg:#FFB547;--fg:#0F0B04">
+  <div>
+    <p class="open-now">Taking on new clients · January 2027</p>
+    <h2>Send me one episode. I’ll show you the clips.</h2>
+    <p class="lead">Podcasts, interviews, talking-head reels, paid ads or custom motion graphics, in English or Spanish. Tell me what you’re posting and I’ll send back a sample edit, fast.</p>
+  </div>
+  <p class="mail"><a href="mailto:garcianehemiah0@gmail.com">garcianehemiah0@gmail.com</a><button type="button" data-copy="garcianehemiah0@gmail.com">Copy email</button><a class="chat" href="https://wa.me/639615331817" target="_blank" rel="noopener">WhatsApp</a><svg class="ng" viewBox="0 0 146 100" aria-hidden="true"><path class="n" d="M0 0H30L58 46V0H88V100H54L26 54V100H0Z"/><path class="g" d="M84 0H146V27H88V73L128 50L112.3 41H146V100H84Z"/><path class="p" d="M88 27L128 50L88 73Z"/></svg></p>
+  <div class="last">
+    <ul>
+      <li><a href="https://www.upwork.com/freelancers/~015ed7709691039124">Hire me on Upwork</a></li>
+      <li><a href="https://www.instagram.com/garcianehemiah_">Instagram</a></li>
+      <li><a href="https://www.facebook.com/share/1JFXnVkTrm/">Facebook</a></li>
+      <li><a href="https://www.tiktok.com/@thevlogbites">TikTok</a></li>
+      <li><a href="https://github.com/nehemiahgarcia">GitHub</a></li>
+      <li><a href="archive/">Archive</a></li>
     </ul>
-    <div class="credits">
-      <span class="label">Member</span>
-      <span class="credit">JPCS Valenzuela</span>
-      <span class="credit">Saliksik: Young Researchers' Society</span>
-      <span class="credit">ARISE E-Sports Organization</span>
-    </div>
+    <p class="bits"><i>© 2026 Nehemiah J. Garcia</i> <i>Cut in Resolve. Built in code.</i></p>
   </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="contact-top">
-      <figure class="portrait"><img src="media/nehemiah.jpg" alt="Nehemiah Garcia" loading="lazy"><figcaption>Nehemiah J. Garcia</figcaption></figure>
-      <div>
-        <span class="avail">Taking on new clients · November 2026</span>
-        <div class="eyebrow">Short-form · Long-form · Motion graphics · Ads</div>
-        <h2 style="margin-top:16px">Send me one episode.<br>I'll show you the clips.</h2>
-        <p class="lead">Podcasts, interviews, talking-head reels, paid ads or custom motion graphics, in English or Spanish. Tell me what you're posting and I'll send back a sample edit, fast.</p>
-      </div>
-    </div>
-    <div class="contact-grid">
-      <div class="ctile">
-        <span class="k">Email</span>
-        <span class="v" id="email">garcianehemiah0@gmail.com</span>
-        <button class="copy" id="copy" type="button">Copy email</button>
-      </div>
-      <a class="ctile" href="https://github.com/nehemiahgarcia" target="_blank" rel="noopener">
-        <span class="k">GitHub</span><span class="v">nehemiahgarcia ↗</span>
-      </a>
-      <a class="ctile" href="https://www.upwork.com/freelancers/~015ed7709691039124" target="_blank" rel="noopener">
-        <span class="k">Upwork</span><span class="v">Hire me on Upwork ↗</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap"><span>© 2026 Nehemiah J. Garcia</span><span>Cut in Resolve. Built in code.</span></div>
 </footer>
-
-<script>
-  // A1 waveform: deterministic pseudo-random bars
-  (function () {
-    var wave = document.getElementById('wave');
-    var n = window.innerWidth < 600 ? 60 : 110, seed = 7, html = '';
-    for (var i = 0; i < n; i++) {
-      seed = (seed * 9301 + 49297) % 233280;
-      var r = seed / 233280;
-      var env = 0.35 + 0.65 * Math.abs(Math.sin(i / 7));
-      html += '<i style="height:' + Math.round((0.15 + r * 0.85) * env * 100) + '%"></i>';
-    }
-    wave.innerHTML = html;
-  })();
-
-  // Playhead + timecode, 30s sequence looping over 30s real time
-  (function () {
-    var ph = document.getElementById('playhead'), tc = document.getElementById('tc');
-    var DUR = 30, FPS = 30;
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function set(p) {
-      ph.style.setProperty('--p', p);
-      var total = p * DUR, s = Math.floor(total), f = Math.floor((total - s) * FPS);
-      tc.textContent = '00:00:' + pad(s) + ':' + pad(f);
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { set(0.38); return; }
-    var start = performance.now() - 0.38 * DUR * 1000;
-    function tick(now) { set(((now - start) / 1000 % DUR) / DUR); requestAnimationFrame(tick); }
-    requestAnimationFrame(tick);
-  })();
-
-  // ---- Video loading ----
-  // Load each file as a blob before playing, so playback doesn't depend on the host supporting byte-range requests.
-  var blobCache = {};
-  function getBlobUrl(src) {
-    if (!blobCache[src]) {
-      blobCache[src] = fetch(src).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.blob();
-      }).then(function (b) {
-        return URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
-      });
-    }
-    return blobCache[src];
-  }
-  function showErr(wrap, msg) {
-    var e = wrap.querySelector('.err');
-    if (!e) { e = document.createElement('div'); e.className = 'err'; wrap.appendChild(e); }
-    e.textContent = msg;
-  }
-  // Point a <video> at src: blob first, direct URL as the fallback.
-  function loadInto(v, src) {
-    return getBlobUrl(src).then(function (u) { v.src = u; }, function () { v.src = src; }).then(function () {
-      return new Promise(function (res, rej) {
-        if (v.readyState >= 1) return res();
-        v.addEventListener('loadedmetadata', function () { res(); }, { once: true });
-        v.addEventListener('error', function () { rej(new Error('decode')); }, { once: true });
-        v.load();
-      });
-    });
-  }
-  function startPlayer(wrap, v, src) {
-    wrap.classList.add('loading');
-    var ready = v.dataset.loaded ? Promise.resolve() : loadInto(v, src).then(function () { v.dataset.loaded = '1'; });
-    return ready.then(function () { return v.play(); }).then(function () {
-      wrap.classList.remove('loading');
-    }, function () {
-      wrap.classList.remove('loading');
-      showErr(wrap, 'Could not play here. Try another browser.');
-    });
-  }
-  function bindState(wrap, v) {
-    v.addEventListener('play', function () { wrap.classList.add('playing'); });
-    v.addEventListener('pause', function () { if (!v.dataset.switching) wrap.classList.remove('playing'); });
-  }
-
-  // Only one sound-on video at a time
-  document.addEventListener('play', function (e) {
-    document.querySelectorAll('video').forEach(function (o) {
-      if (o !== e.target && !o.muted && !o.paused) o.pause();
-    });
-    if (!e.target.muted) {
-      var h = document.getElementById('reel');
-      if (h && e.target !== h && !h.muted) { h.muted = true; syncSound(); }
-    }
-  }, true);
-
-  // Simple players (hero + Success Unlocked clips)
-  document.querySelectorAll('.vplayer').forEach(function (wrap) {
-    if (wrap.id === 'hhf') return;
-    var v = wrap.querySelector('video'), btn = wrap.querySelector('.bigplay');
-    bindState(wrap, v);
-    btn.addEventListener('click', function () { startPlayer(wrap, v, v.dataset.src); });
-  });
-
-  // Hero: muted autoplay once loaded; fall back to the play button if blocked
-  var hero = document.getElementById('reel'), heroWrap = document.getElementById('heroPlayer');
-  var sound = document.getElementById('sound');
-  function syncSound() {
-    sound.textContent = hero.muted ? '🔇 Tap for sound' : '🔊 Sound on';
-    sound.setAttribute('aria-pressed', String(!hero.muted));
-  }
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var tryHero = function () {
-      if (!hero.dataset.loaded || !hero.paused) return;
-      hero.play().catch(function () {});
-    };
-    loadInto(hero, hero.dataset.src).then(function () {
-      hero.dataset.loaded = '1';
-      tryHero();
-    }).catch(function () {});
-    // Autoplay can be refused while the tab is hidden or before any interaction: retry then
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryHero(); });
-    document.addEventListener('pointerdown', tryHero, { once: true });
-  }
-  sound.addEventListener('click', function () {
-    hero.muted = !hero.muted;
-    syncSound();
-    if (hero.paused) startPlayer(heroWrap, hero, hero.dataset.src);
-  });
-
-  // Long-form player: three parts played back to back as one timeline
-  (function () {
-    var wrap = document.getElementById('hhf');
-    var v = wrap.querySelector('video'), big = wrap.querySelector('.bigplay');
-    var bar = wrap.parentNode.querySelector('.lf-bar');
-    var pp = bar.querySelector('.lf-pp'), seek = bar.querySelector('.lf-seek'), time = bar.querySelector('.time');
-    var fs = bar.querySelector('.lf-fs');
-    var parts = [
-      { src: 'media/hhf/part0.mp4', d: 176.023 },
-      { src: 'media/hhf/part1.mp4', d: 176.0 },
-      { src: 'media/hhf/part2.mp4', d: 170.267 }
-    ];
-    var off = [0], total = 0;
-    parts.forEach(function (p, i) { total += p.d; off[i + 1] = total; });
-    var cur = -1, dragging = false, want = false;
-    function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
-    function show(g) { time.textContent = fmt(g) + ' / ' + fmt(total); if (!dragging) seek.value = g; }
-    function go(i, t) {
-      wrap.classList.add('loading');
-      var switching = i !== cur;
-      var ready = switching ? (v.dataset.switching = '1', cur = i, loadInto(v, parts[i].src)) : Promise.resolve();
-      // Warm the next part in the background
-      if (parts[i + 1]) getBlobUrl(parts[i + 1].src).catch(function () {});
-      return ready.then(function () {
-        v.currentTime = t;
-        delete v.dataset.switching;
-        wrap.classList.remove('loading');
-        if (want) return v.play();
-      }).catch(function () {
-        delete v.dataset.switching;
-        wrap.classList.remove('loading');
-        showErr(wrap, 'Could not play here. Try another browser.');
-      });
-    }
-    bindState(wrap, v);
-    v.addEventListener('play', function () { pp.textContent = '❚❚'; });
-    v.addEventListener('pause', function () { if (!v.dataset.switching) pp.textContent = '▶'; });
-    v.addEventListener('timeupdate', function () { if (cur >= 0) show(off[cur] + v.currentTime); });
-    v.addEventListener('ended', function () {
-      if (cur < parts.length - 1) { want = true; go(cur + 1, 0); }
-      else { want = false; wrap.classList.remove('playing'); pp.textContent = '▶'; }
-    });
-    function toggle() {
-      if (cur < 0) { want = true; go(0, 0); return; }
-      if (v.paused) { want = true; v.play(); } else { want = false; v.pause(); }
-    }
-    big.addEventListener('click', toggle);
-    pp.addEventListener('click', toggle);
-    v.addEventListener('click', toggle);
-    seek.addEventListener('input', function () { dragging = true; time.textContent = fmt(+seek.value) + ' / ' + fmt(total); });
-    seek.addEventListener('change', function () {
-      dragging = false;
-      var g = +seek.value, i = 0;
-      while (i < parts.length - 1 && g >= off[i + 1]) i++;
-      if (cur < 0) want = true; else want = !v.paused || want;
-      go(i, g - off[i]);
-    });
-    fs.addEventListener('click', function () {
-      var el = wrap.parentNode;
-      try {
-        var r = el.requestFullscreen ? el.requestFullscreen() : (v.webkitEnterFullscreen && v.webkitEnterFullscreen());
-        if (r && r.catch) r.catch(function () {});
-      } catch (e) {}
-    });
-    show(0);
-  })();
-
-  // Quote card lightbox
-  document.querySelectorAll('.qcard').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var box = document.createElement('div');
-      box.className = 'lightbox';
-      box.innerHTML = '<img alt=""><button type="button">Close ✕</button>';
-      box.querySelector('img').src = b.dataset.full;
-      box.querySelector('img').alt = b.querySelector('img').alt;
-      function close() { box.remove(); document.removeEventListener('keydown', esc); b.focus(); }
-      function esc(e) { if (e.key === 'Escape') close(); }
-      box.addEventListener('click', close);
-      document.addEventListener('keydown', esc);
-      document.body.appendChild(box);
-      box.querySelector('button').focus();
-    });
-  });
-
-  // Copy email
-  document.getElementById('copy').addEventListener('click', function () {
-    var btn = this, text = document.getElementById('email').textContent;
-    function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
-    function select() {
-      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      done('Selected, press ⌘C');
-    }
-    try {
-      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, select);
-    } catch (e) { select(); }
-  });
-</script>
-
+<script type="module" src="assets/site.js?v=c24f2352"></script>
 </body>
 </html>
